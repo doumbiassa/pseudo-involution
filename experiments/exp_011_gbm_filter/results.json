@@ -1,0 +1,30 @@
+{
+  "config": {
+    "N": 8,
+    "grid_range": [
+      -2,
+      2
+    ],
+    "grid_size": 3125,
+    "K": 200,
+    "seed": 0
+  },
+  "GBM_top_K": {
+    "label": "GBM-top-K",
+    "K": 200,
+    "integer_g_hits": 164,
+    "hit_rate": 0.82,
+    "unique_sequences": 142,
+    "elapsed_seconds": 55.4
+  },
+  "uniform_random_K": {
+    "label": "uniform-random-K",
+    "K": 200,
+    "integer_g_hits": 66,
+    "hit_rate": 0.33,
+    "unique_sequences": 66,
+    "elapsed_seconds": 58.9
+  },
+  "hit_rate_lift_over_random": 2.4848484848484844,
+  "unique_sequence_lift_over_random": 2.1515151515151514
+}
