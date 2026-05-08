@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+*.egg
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Project artifacts — keep small source/results, ignore large caches
+data/oeis_cache/*.json
+!data/oeis_cache/.gitkeep
+data/discoveries/*.json
+!data/discoveries/.gitkeep
+# experiments folder is tracked (run.py scripts and small results.json)

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psinv"
+version = "0.0.1"
+description = "ML-driven discovery of Riordan pseudo-involutions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "sympy>=1.12",
+    "numpy>=1.24",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+ml = ["jax>=0.4.20", "jaxlib>=0.4.20"]
+
+[tool.setuptools.packages.find]
+include = ["psinv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

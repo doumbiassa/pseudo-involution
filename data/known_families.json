@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "source_papers": [
+    "Davenport, Dixon, Doumbia (2026) - Constructing Pseudo-Involutions in the Riordan Group",
+    "Davenport, Frankson, Shapiro, Woodson (2024) - An Invitation to the Riordan Group",
+    "Burstein, Shapiro (2022) - Pseudo-Involutions in the Riordan Group"
+  ],
+  "examples": [
+    {
+      "name": "pascal",
+      "description": "Pascal triangle (1/(1-z), z/(1-z))",
+      "g": "1/(1 - z)",
+      "f": "z/(1 - z)",
+      "k_bell": 1,
+      "darga": 2,
+      "leftmost_column": [1, 1, 1, 1, 1, 1, 1, 1],
+      "oeis_leftmost": "A000012"
+    },
+    {
+      "name": "catalan_companion",
+      "description": "Catalan triangle (C, z*C^3)",
+      "g": "(1 - sqrt(1 - 4*z)) / (2*z)",
+      "f": "z * ((1 - sqrt(1 - 4*z)) / (2*z))**3",
+      "k_bell": 3,
+      "darga": 4,
+      "leftmost_column": [1, 1, 2, 5, 14, 42, 132, 429],
+      "oeis_leftmost": "A000108"
+    },
+    {
+      "name": "big_schroder",
+      "description": "Large Schroder numbers (r, z*r^2)",
+      "g": "(1 - z - sqrt(1 - 6*z + z**2)) / (2*z)",
+      "f": "z * ((1 - z - sqrt(1 - 6*z + z**2)) / (2*z))**2",
+      "k_bell": 2,
+      "darga": 3,
+      "leftmost_column": [1, 2, 6, 22, 90, 394, 1806, 8558],
+      "oeis_leftmost": "A006318"
+    },
+    {
+      "name": "central_binomial",
+      "description": "Central binomial (B, z/(1 - 4z)) where B = 1/sqrt(1 - 4z)",
+      "g": "1/sqrt(1 - 4*z)",
+      "f": "z/(1 - 4*z)",
+      "k_bell": 2,
+      "darga": 3,
+      "leftmost_column": [1, 2, 6, 20, 70, 252, 924, 3432],
+      "oeis_leftmost": "A000984"
+    },
+    {
+      "name": "doubled_catalan",
+      "description": "Doubled Catalan (2C - 1, z(2C - 1))",
+      "g": "2*((1 - sqrt(1 - 4*z))/(2*z)) - 1",
+      "f": "z * (2*((1 - sqrt(1 - 4*z))/(2*z)) - 1)",
+      "k_bell": 1,
+      "darga": 2,
+      "leftmost_column": [1, 2, 4, 10, 28, 84, 264, 858],
+      "oeis_leftmost": "A068875"
+    }
+  ]
+}
