@@ -27,6 +27,5 @@ htmlcov/
 # Project artifacts — keep small source/results, ignore large caches
 data/oeis_cache/*.json
 !data/oeis_cache/.gitkeep
-data/discoveries/*.json
-!data/discoveries/.gitkeep
-# experiments folder is tracked (run.py scripts and small results.json)
+# data/discoveries/ — the published artifacts (tracked)
+# experiments/ — run scripts + small results.json (tracked)
