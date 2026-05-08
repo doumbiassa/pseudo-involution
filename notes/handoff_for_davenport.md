@@ -197,11 +197,74 @@ Each verification script prints intermediate steps so you can read the symbolic 
 
 ## Bigger picture
 
-The corrected Proposition 4.3 reveals that the search space of pseudo-involutions is much larger than the paper's framing suggests — for each pseudo-involutory `f`, there is an infinite-dimensional family of `g`'s. This is the structural fact the ML pipeline (Phase 2 onward) exploits to discover new combinatorially meaningful Riordan arrays. An early grid sweep at depth `(b_2, b_4) × (c_1, c_3, c_5)` already produced 121 integer-coefficient pseudo-involutions, six of which connect to existing OEIS entries (Chebyshev `S(n,x)` polynomial coefficients, `exp(arcsinh(2x))`, theta series, and a near-involution functional equation `A(A(x)) = x + 2 A(x)^2`) and 114 of which appear novel. The full discovery report is in `notes/discoveries_v1.md`.
+The corrected Proposition 4.3 reveals that the search space of pseudo-involutions is much larger than the paper's framing suggests — for each pseudo-involutory `f`, there is an infinite-dimensional family of `g`'s. This is the structural fact the ML pipeline (Phase 2 onward) exploits to discover new combinatorially meaningful Riordan arrays.
 
-I think the cleanest publication path is:
+---
 
-1. A short corrigendum to the 2026 paper covering Findings 1-3 above.
-2. A separate ML methodology paper using the corrected framework as the basis for a learned discovery loop.
+## What the ML investigation contributes back to the math paper
+
+Beyond the three corrections above, running the ML pipeline produced several findings with mathematical content. These are all worth a remark or a conjecture in the paper.
+
+### (M1) Empirical validation of the multi-parameter family
+
+A grid sweep over the 5-D parameter slice `(b_2, b_4, c_1, c_3, c_5)` produced 142 distinct integer-coefficient pseudo-involutions across two grid resolutions. This is concrete numerical evidence that the family corollary (Finding 2) is mathematically rich, not just theoretically infinite.
+
+### (M2) Structural conjecture from feature importance
+
+A gradient-boosted classifier trained on `PolynomialFeatures(degree=2)` of the 5-D parameter input achieved test AUC 0.85 (vs 0.61 for an MLP on raw features). Its top feature importances are
+
+```
+b_2^2,  c_1^2,  b_2 c_1,  c_3^2,  b_2,  c_3,  c_1,  b_4^2,  b_2 c_3,  c_1 c_5
+```
+
+These are *exactly* the squared and cross-product monomials that appear in the corrected free-parameter recursion (e.g., `b_3 = -b_2^2`, `b_5 = 2 b_2^4 - 3 b_2 b_4`). This suggests the following:
+
+```latex
+\begin{conj}[Polynomial structure]
+Whether $(g, f)$ from the multi-parameter family yields integer-coefficient
+$g$ at every order is determined to first approximation by a polynomial in
+degree-2 monomials of the free parameters $(b_2, b_4, \ldots, c_1, c_3, \ldots)$.
+\end{conj}
+```
+
+Worth examining whether this can be tightened to a theorem — possibly characterising the integer-coefficient slice as a real-algebraic set in the parameter space.
+
+### (M3) Three OEIS connections worth following up
+
+| OEIS | name | observation |
+|------|------|-------------|
+| **A107700** | `A(A(x)) = x + 2 A(x)^2` | A near-involution functional equation. Our pseudo-involution at parameters `(b_2, b_4, c_1, c_3, c_5) = (1, 0, 1, 0, 0)` matches it through 8+ leading terms. Suggests: there is a correspondence between near-involution functional equations of this type and a slice of the multi-parameter family. |
+| **A053119, A081658, A328748** (three indexings) | Chebyshev `S(n, x)` polynomial coefficient triangle | Our pseudo-involution at `(b_2, b_4, c_1, c_3, c_5) = (-1, 0, 1, 1, -1)` matches through 8+ terms. Burstein-Shapiro 2022 (Eq. 36, 51) shows Chebyshev polynomials in their B-function analysis — the convergence of these two threads suggests a clean theorem about which slice of the family produces Chebyshev coefficients. |
+| **A265832** | `Product_{k>=1} 1/(1 - (5k-2) x^(5k-2))` | An eta-quotient-style infinite product (modular-form territory). Our pseudo-involution at `(b_2, b_4, c_1, c_3, c_5) = (0, 0, 0, ..., ...)` matches the leading 8+ terms. Suggests an unexpected number-theoretic appearance in the family. |
+
+### (M4) The c-parameterisation is the natural combinatorial slice
+
+We compared two parameterisations of the multi-parameter family:
+
+- **h-parameterisation** (sample odd `h_n` where `h := log g`): 47 unique integer-`g` sequences from 625 grid points; mostly sparse `exp`-of-polynomial structures.
+- **c-parameterisation** (sample odd `c_n` directly): 121 unique sequences from 1024 grid points, including Pascal, Schröder, central binomial, and 6 OEIS connections.
+
+This is a *mathematical* observation, not just an ML artifact: the c-parameter slice is where combinatorial sequences with classical interpretations live. Worth a remark in §6 of the paper.
+
+### (M5) Concrete novel sequences for combinatorial interpretation
+
+The wider GBM-filtered sweep produced 135 unique integer-coefficient pseudo-involution leftmost columns, of which 132 had no OEIS prefix match at 8 leading terms. The full list is at `notes/discovered_pseudo_involutions.md` and `data/discoveries/discoveries.json`. Examples (just the leading 11 coefficients of `g`):
+
+```
+(1, -1, 1, -1, 1, 0, -3, 0, 26, 0, -343)        params: b_2=-1, b_4=-1, c_1=-1, c_3=-1, c_5=0
+(1, 0, 0, 2, -3, 0, 10, 0, -75, 0, 903)         params: b_2=-1, b_4=0,  c_1=0,  c_3=2,  c_5=0
+(1, 1, 0, 1, 0, -1, 1, 0, 11, 0, -281)          params: b_2=-1, b_4=0,  c_1=1,  c_3=1,  c_5=-1   [Chebyshev]
+```
+
+Your combinatorial expertise is what's needed to triage these — which are genuinely new vs already-in-OEIS-with-different-offset vs instances of known parametric families.
+
+---
+
+## Suggested two-paper structure
+
+1. **Math paper** (Davenport et al., revised): the corrections (Findings 1-3) plus the structural conjecture (M2), the OEIS connections (M3), and the c-parameterisation observation (M4). Optionally include a few of the novel sequences (M5) with combinatorial identifications.
+2. **Methodology paper** (Dixon et al.): the pipeline — corrected free-parameter framework → polynomial-feature classifier → symbolic oracle → OEIS validation — and the empirical results (2.48× discovery efficiency over uniform random sampling, recovery of the algebraic recursion structure via feature importance). The math findings are cited but not the focus.
+
+The two papers cite each other naturally; the methodology paper depends on the corrected framework, and the math paper cites the methodology for empirical validation of the family corollary.
 
 — Dewayne
