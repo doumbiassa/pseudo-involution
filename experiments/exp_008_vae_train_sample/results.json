@@ -1,0 +1,23 @@
+{
+  "config": {
+    "in_dim": 5,
+    "hidden": 16,
+    "latent_dim": 3,
+    "beta": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 16,
+    "max_epochs": 500,
+    "patience": 40,
+    "seed": 0
+  },
+  "n_train_positive": 208,
+  "n_samples_raw": 800,
+  "n_samples_deduped": 250,
+  "integer_g_hits": 53,
+  "hit_rate": 0.212,
+  "unique_sequences": 46,
+  "novel_param_count": 9,
+  "best_val_loss": 2.1093668937683105,
+  "best_epoch": 367
+}
