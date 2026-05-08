@@ -1,0 +1,13 @@
+{
+  "config": {
+    "M": 4000,
+    "K": 200,
+    "N": 8,
+    "seed": 0
+  },
+  "n_unique_in_range": 462,
+  "integer_g_hits": 67,
+  "hit_rate": 0.335,
+  "unique_sequences": 63,
+  "novel_param_count": 16
+}
