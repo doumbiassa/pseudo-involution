@@ -1,0 +1,68 @@
+% Standalone TikZ pipeline figure for the ML methodology paper.
+% Build:    pdflatex pipeline.tex   (produces pipeline.pdf)
+% Include in main paper via:
+%     \begin{figure}[t]
+%       \centering
+%       \includegraphics[width=0.75\linewidth]{figures/pipeline}
+%       \caption{...}
+%       \label{fig:pipeline}
+%     \end{figure}
+\documentclass[border=8pt, tikz]{standalone}
+\usepackage{amsmath, amssymb}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+  node distance=1.0cm and 0.4cm,
+  start/.style={draw, rounded corners=3pt, minimum width=6.0cm,
+                minimum height=0.9cm, fill=blue!12, align=center,
+                font=\small},
+  stage/.style={draw, rectangle, rounded corners=4pt,
+                minimum width=6.0cm, minimum height=1.4cm,
+                fill=green!10, align=center, font=\small},
+  oracle/.style={draw, rectangle, rounded corners=4pt,
+                 minimum width=6.0cm, minimum height=1.4cm,
+                 fill=orange!18, align=center, font=\small},
+  output/.style={draw, rounded corners=3pt, minimum width=6.0cm,
+                 minimum height=1.0cm, fill=blue!12, align=center,
+                 font=\small},
+  arrow/.style={-Stealth, thick, line width=0.7pt},
+  edgelabel/.style={font=\footnotesize\itshape, midway, right=2pt,
+                    text=black!70}
+]
+
+\node[start] (input)
+  {parameter input $(b_2, b_4, c_1, c_3, c_5) \in \mathbb{Z}^5$};
+
+\node[stage, below=of input] (recursion)
+  {\textbf{Stage 1: free-parameter recursion}\\[2pt]
+   $\Phi(z) = -z + \sum_{k\geq 2} b_k\, z^k$,
+   $\;f(z) = \Phi(-z)$};
+
+\node[stage, below=of recursion] (grec)
+  {\textbf{Stage 2: $g$-recovery (c-parameterisation)}\\[2pt]
+   solve $g(z)\,g(-f(z)) = 1$ for $g$};
+
+\node[stage, below=of grec] (clf)
+  {\textbf{Stage 3: classifier filter}\\[2pt]
+   PolynomialFeatures(deg = 2) $\to$ XGBoost\\
+   predicts $\hat{\pi}(\mathbf{p}) = P(\text{integer-}g \mid \mathbf{p})$};
+
+\node[oracle, below=of clf] (oracle)
+  {\textbf{Stage 4: symbolic oracle}\\[2pt]
+   verifies $\Phi(\Phi(z)) \equiv z$ and
+   $g(z)\,g(-f(z)) \equiv 1 \pmod{z^{N+1}}$};
+
+\node[output, below=of oracle] (out)
+  {verified Riordan pseudo-involution $(g, f)$
+   $\rightarrow$ OEIS lookup};
+
+% arrows
+\draw[arrow] (input)     -- (recursion);
+\draw[arrow] (recursion) -- (grec);
+\draw[arrow] (grec)      -- (clf);
+\draw[arrow] (clf)       -- node[edgelabel] {top-$K$ candidates} (oracle);
+\draw[arrow] (oracle)    -- (out);
+
+\end{tikzpicture}
+\end{document}

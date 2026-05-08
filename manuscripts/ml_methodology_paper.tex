@@ -25,6 +25,8 @@
 \usepackage{algpseudocode}
 \usepackage{graphicx}
 \usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
 
 \geometry{margin=1in}
 
@@ -230,7 +232,59 @@ $g(z) \cdot g(-f(z)) \equiv 1 \pmod{z^{N+1}}$.
 The symbolic oracle is the source of truth: every reported pseudo-
 involution is exact, not merely numerically close. The classifier is
 a \emph{filter} that reduces verification cost by selecting only the
-most likely candidates.
+most likely candidates. Figure~\ref{fig:pipeline} shows the four
+stages and the data flow between them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.7cm and 0.4cm,
+  start/.style={draw, rounded corners=3pt, minimum width=8.5cm,
+                minimum height=0.8cm, fill=blue!12, align=center,
+                font=\small},
+  stage/.style={draw, rectangle, rounded corners=4pt,
+                minimum width=8.5cm, minimum height=1.2cm,
+                fill=green!10, align=center, font=\small},
+  oracle/.style={draw, rectangle, rounded corners=4pt,
+                 minimum width=8.5cm, minimum height=1.2cm,
+                 fill=orange!18, align=center, font=\small},
+  output/.style={draw, rounded corners=3pt, minimum width=8.5cm,
+                 minimum height=0.8cm, fill=blue!12, align=center,
+                 font=\small},
+  arrow/.style={-Stealth, thick, line width=0.7pt},
+  edgelabel/.style={font=\footnotesize\itshape, midway, right=2pt,
+                    text=black!70}
+]
+\node[start]  (input)  {parameter input $(b_2, b_4, c_1, c_3, c_5) \in \mathbb{Z}^5$};
+\node[stage,  below=of input] (recursion)
+  {\textbf{Stage 1: free-parameter recursion}\\[1pt]
+   $\Phi(z) = -z + \sum_{k\geq 2} b_k\, z^k$, $\;f(z) = \Phi(-z)$};
+\node[stage,  below=of recursion] (grec)
+  {\textbf{Stage 2: $g$-recovery (c-parameterisation)}\\[1pt]
+   solve $g(z)\,g(-f(z)) = 1$ for $g$};
+\node[stage,  below=of grec] (clf)
+  {\textbf{Stage 3: classifier filter}\\[1pt]
+   PolynomialFeatures(deg = 2) $\to$ XGBoost\\
+   predicts $\hat{\pi}(\mathbf{p}) = P(\text{integer-}g \mid \mathbf{p})$};
+\node[oracle, below=of clf] (oracle)
+  {\textbf{Stage 4: symbolic oracle}\\[1pt]
+   verifies $\Phi(\Phi(z)) \equiv z$ and
+   $g(z)\,g(-f(z)) \equiv 1 \pmod{z^{N+1}}$};
+\node[output, below=of oracle] (out)
+  {verified Riordan pseudo-involution $(g, f)$
+   $\rightarrow$ OEIS lookup};
+\draw[arrow] (input)     -- (recursion);
+\draw[arrow] (recursion) -- (grec);
+\draw[arrow] (grec)      -- (clf);
+\draw[arrow] (clf)       -- node[edgelabel] {top-$K$ candidates} (oracle);
+\draw[arrow] (oracle)    -- (out);
+\end{tikzpicture}
+\caption{Pipeline overview. The four stages run sequentially per
+candidate parameter tuple. Stages 1--2 are exact symbolic computation;
+stage 3 is the learned filter; stage 4 is symbolic verification at
+machine precision.}
+\label{fig:pipeline}
+\end{figure}
 
 \subsection{Classifier architecture}\label{subsec:classifier}
 
@@ -330,7 +384,40 @@ round, pool $\{-3..3\}^5 = 16{,}807$) trades a small amount of hit
 rate ($0.81$ vs $0.82$) for $\sim 5\%$ more diverse outputs ($149$ vs
 $142$ unique sequences) --- the right trade-off for combinatorial
 discovery, where the goal is to find different things, not the same
-thing twice.
+thing twice. Figure~\ref{fig:lift} visualises the comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/lift_comparison.pdf}
+\caption{Discovery efficiency on the $\{-2..2\}^5 = 3{,}125$ grid at
+equal verification compute. Bars show hit rate (left axis) and unique
+sequences found (right axis, hatched) for each method at $K = 200$
+verifications (or $250$ for the VAE-only arm). Polynomial-feature
+gradient boosting ("GBM + poly") delivers a $2.48\times$ hit-rate lift
+over uniform random sampling; active learning maintains hit rate while
+finding more diverse sequences. The VAE alone underperforms even
+random sampling on this small-data regime.}
+\label{fig:lift}
+\end{figure}
+
+Figure~\ref{fig:al} shows the active-learning loop's training-set
+growth and per-round AUC. The honest caveat: AUC numbers are computed
+on a fresh stratified test split each round and so are not directly
+comparable; the production-filter lift in
+Table~\ref{tab:four-arm} is the apples-to-apples metric.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/active_learning.pdf}
+\caption{Active-learning loop over four rounds. Bars (left axis) show
+the training set growing from $1024$ to $2024$ samples, with new
+positives per round annotated above each bar. Red line (right axis)
+shows the per-round test AUC, with the baseline GBM AUC of $0.853$
+marked for reference. The honest production-filter comparison after
+all four rounds appears in Table~\ref{tab:four-arm} and gives a
+$2.44\times$ lift over uniform random.}
+\label{fig:al}
+\end{figure}
 
 \subsection{Scaling test}
 
