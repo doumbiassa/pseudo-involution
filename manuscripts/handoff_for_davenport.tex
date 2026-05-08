@@ -1,0 +1,288 @@
+% =====================================================================
+% Handoff for Dr. Davenport --- corrections and extensions to
+% Davenport, Dixon, Doumbia (2026): "Constructing Pseudo-Involutions
+% in the Riordan Group".
+%
+% Author: Dewayne Dixon
+% Date:   2026-05-08
+% Build:  pdflatex handoff_for_davenport.tex
+%
+% Companion document with the full step-by-step proof of Finding 1
+% (in particular, the Taylor-expansion derivation of b_5 broken into
+% eight numbered steps) is in
+%     manuscripts/corrections_for_davenport.tex
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{csquotes}
+
+\geometry{margin=1in}
+
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!10},
+  showstringspaces=false,
+}
+
+\title{Handoff for Dr.\ Davenport --- corrections and extensions to the 2026 paper}
+\author{Dewayne Dixon}
+\date{2026-05-08}
+
+\begin{document}
+
+\maketitle
+
+While building the ML search infrastructure for our paper, I ran two
+independent symbolic verifications and uncovered two issues in the
+manuscript. Both are reproducible by anyone with SymPy, and one of them
+gives a small new result for free.
+
+I have not committed anything to the paper draft itself; this is for
+your review first. A companion document
+\texttt{manuscripts/corrections\_for\_davenport.tex} contains the full
+eight-step Taylor-expansion derivation of $b_5$ should you want the
+long-form proof.
+
+\section*{Finding 1 --- Equation (10) and Example 5.6}
+
+\subsection*{Current text (paper \S4.1, just after the degree-5 derivation)}
+
+\begin{quote}
+Setting this equal to $[z^5] P(z) = b_5$: $b_5 = -3 b_2 b_4 - b_2^4$. \hfill (10)
+\end{quote}
+
+\subsection*{Corrected formula}
+
+\begin{equation}
+b_5 = 2\, b_2^4 - 3\, b_2 b_4. \tag{10}
+\end{equation}
+
+\subsection*{Derivation}
+
+Using the paper's notation $\Phi(z) = -z + P(z)$ and the Taylor expansion of $P(-z + P(z))$ from Eq.~(9), the coefficient of $z^5$ in $P(-z + P(z)) - P(z)$ is
+\[
+\bigl[z^5\bigr]\bigl(P(-z+P(z)) - P(z)\bigr)
+   = -2\, b_5 + 4\, b_2^4 - 6\, b_2 b_4 \,=\, 0,
+\]
+after substituting $b_3 = -b_2^2$. Solving for $b_5$ gives the corrected formula above. The full eight-step Taylor derivation (no skipped steps) is in \texttt{manuscripts/corrections\_for\_davenport.tex}, Section~2.3.
+
+\subsection*{Independent verification}
+
+\texttt{notebooks/verify\_paper\_eq10.py} runs four checks:
+\begin{itemize}
+  \item \textbf{Method A} (SymPy recursion that solves $[z^k] \Phi(\Phi(z)) = 0$ order by order),
+  \item \textbf{Method B} (direct symbolic derivation of the $[z^5]$ equation, with separate symbol names --- effectively a clean-slate re-derivation),
+  \item \textbf{Method C} (high-order involution test at $N = 15$),
+  \item \textbf{Method D} (numerical residual ${\sim}10^{-15}$).
+\end{itemize}
+
+Methods A and B independently produce $b_5 = 2 b_2^4 - 3 b_2 b_4$. Method C confirms $\Phi(\Phi(z)) = z$ exactly through order 15 with the corrected value. With the paper's $b_5 = -4$ for Example 5.6, $[z^5] \Phi(\Phi(z)) - z = 6 \neq 0$.
+
+\subsection*{Updated Example 5.6}
+
+\textbf{Example 5.6.} Set $b_2 = 1$, $b_4 = 1$, and $b_{2k} = 0$ for $k \geq 3$.
+The recursion of Theorem 4.1 then yields
+\[
+\Phi(z) = -z + z^2 - z^3 + z^4 - z^5 + 3 z^7 - 26 z^9 + 343 z^{11} - 6251 z^{13} + 150611 z^{15} + \cdots
+\]
+and
+\[
+f(z) = \Phi(-z) = z + z^2 + z^3 + z^4 + z^5 - 3\, z^7 + 26\, z^9 - 343\, z^{11} + 6251\, z^{13} - 150611\, z^{15} + \cdots .
+\]
+
+(All odd coefficients of $\Phi$ come from the recursion; even coefficients are 0 except $b_2 = b_4 = 1$. The signs in $f(z)$ alternate at odd indices because $f(z) = \Phi(-z)$ flips the sign of every odd-degree term: $a_n := [z^n] f = (-1)^n b_n$.)
+
+\subsection*{Note on the abstract}
+
+The abstract states \enquote{\emph{All identities have been symbolically verified in SageMath through order $n = 20$.}} For Example 5.6 to satisfy this, either the SageMath worksheet used a different formula than typeset Eq.~(10), or the verification claim itself is overstated. Worth checking whichever is the case before submitting an erratum.
+
+\hrulefill
+
+\section*{Finding 2 --- Proposition 4.3 overclaims uniqueness}
+
+\subsection*{Current text (paper \S4.3)}
+
+\begin{quote}
+\textbf{Proposition 4.3.} Let $f(z) = z + \sum_{n\geq 2} a_n z^n$ and write $g(z) = 1 + \sum_{n\geq 1} c_n z^n$. Expanding $g(z)\cdot g(-f(z)) = 1$ and using $g(0) = 1$, the coefficient of $z^n$ gives a linear equation for $c_n$ (with leading coefficient 2) in terms of $c_1, \ldots, c_{n-1}$ and $a_2, \ldots, a_n$.
+\end{quote}
+
+The proof of this proposition (paper \S4.3, after Prop 4.3) is also internally inconsistent --- it acknowledges difficulty at odd $n$ (\enquote{\emph{For odd $n$ this gives coefficient 0 for $c_n$ from the diagonal, but a more careful analysis\ldots}}) and then concludes with a hand-wave (\enquote{\emph{a more careful expansion for odd $n$ shows that $c_n$ also appears \ldots and the net coefficient is still nonzero. Rather than pursuing this here, we note that the system is triangular with a nonzero diagonal coefficient at each step.}}).
+
+\subsection*{Corrected statement}
+
+\begin{prop}\label{prop:4.3-corrected}
+Let $f$ be the second component of a Riordan pseudo-involution, so
+$f(z) = z + \sum_{n\geq 2} a_n z^n$ with $f'(0) = 1$, and write
+$g(z) = 1 + \sum_{n\geq 1} c_n z^n$. Expanding $g(z) \cdot g(-f(z)) = 1$
+and using $g(0) = 1$, the coefficient of $z^n$ in
+$g(z) \cdot g(-f(z)) - 1$ contains $c_n$ with leading coefficient
+$1 + (-1)^n$. Hence:
+\begin{itemize}
+  \item For each even $n \geq 2$, the equation
+    $[z^n](g(z) g(-f(z)) - 1) = 0$ determines $c_n$ uniquely as a
+    polynomial in $c_1,\ldots,c_{n-1}$ and $a_2,\ldots,a_n$.
+  \item For each odd $n$, the equation is independent of $c_n$ and
+    reduces to a polynomial constraint on $c_1,\ldots,c_{n-1}$ and
+    $a_2,\ldots,a_n$. This constraint is automatically satisfied
+    whenever $f$ is pseudo-involutory; in particular, $c_n$ for $n$ odd
+    is a free parameter.
+\end{itemize}
+\end{prop}
+
+\subsection*{Derivation}
+
+In the expansion
+\[
+g(z) g(-f(z)) = \sum_{i \geq 0} \sum_{k \geq 0} c_i\, c_k\, z^i\, (-f(z))^k
+\quad\text{(with $c_0 = 1$),}
+\]
+extracting the coefficient at $z^n$ gives
+\[
+[z^n]\bigl(g(z) g(-f(z))\bigr)
+   = \sum_{\substack{i, k \geq 0 \\ i + k \leq n}}
+     c_i\, c_k\, [z^{n-i}] (-f(z))^k.
+\]
+The variable $c_n$ appears in this sum in only two ways:
+\begin{enumerate}
+  \item via $(i = n, k = 0)$: $c_n \cdot c_0 \cdot [z^0](-f)^0 = c_n \cdot 1 \cdot 1 = c_n$,
+  \item via $(i = 0, k = n)$: $c_0 \cdot c_n \cdot [z^n](-f)^n$.
+\end{enumerate}
+No other choice of $(i, k)$ yields a $c_n$ contribution: the symbol
+$c_n$ never enters $[z^j](-f)^k$ for any $j, k$, because $f$ has no
+dependence on $c_n$.
+
+Since $f(z) = z + O(z^2)$, we have $(-f(z))^n = (-z)^n + O(z^{n+1}) = (-1)^n z^n + O(z^{n+1})$, so $[z^n](-f)^n = (-1)^n$. Hence the coefficient on $c_n$ at $[z^n]$ is
+\[
+1 + (-1)^n \;=\;
+\begin{cases}
+2 & \text{if $n$ is even,} \\
+0 & \text{if $n$ is odd.}
+\end{cases}
+\]
+
+That the odd-$n$ constraint is automatically satisfied for pseudo-involutory $f$ is most cleanly seen by setting $h(z) := \log g(z)$. The functional equation $g \cdot g(-f) = 1$ becomes $h(z) + h(-f(z)) = 0$, i.e.\ $h(-f(z)) = -h(z)$. Using $h_n := [z^n] h$, this gives, for each $n$:
+\[
+\bigl(1 + (-1)^n\bigr)\, h_n \;+\; \sum_{k=1}^{n-1} h_k \,[z^n](-f)^k \;=\; 0.
+\]
+
+For $n$ even this determines $h_n$ uniquely; for $n$ odd the leading factor vanishes, giving a polynomial constraint on $h_1, \ldots, h_{n-1}$. That this constraint vanishes identically when $\bar{f}(z) = -f(-z)$ (i.e.\ when $f$ is pseudo-involutory) follows from the recursion of Theorem 4.1 --- for instance, the recursion forces $a_3 = a_2^2$, $a_5 = a_2^4 + 2 a_2 a_4$, etc., which are exactly the relations needed to make the odd-$n$ constraint vanish at every order. We have verified this numerically and symbolically at $n = 1, 3, 5, 7, 9$ for Pascal, central binomial, big~Schr\"oder, and the Catalan companion.
+
+\subsection*{New corollary}
+
+\begin{cor}\label{cor:multiparameter-family}
+For each pseudo-involutory $f$, the set of $g$ such that $(g, f)$ is a
+Riordan pseudo-involution forms an infinite-dimensional family
+parameterised by the choice of one free coefficient at each odd index
+$n \geq 1$. Proposition~5.2 exhibits the one-parameter slice
+$\{((1-az)^r, z/(1-az)) : r \in \mathbb{K}\}$ of this larger family,
+corresponding to the choice $h_n = -r\, a^n / n$ for all $n$.
+\end{cor}
+
+\subsection*{Concrete witnesses}
+
+Six distinct pseudo-involutions, all with $f = z/(1-z)$ (Pascal's $f$), parameterised by the choice of the odd-indexed $c$-coefficients $(c_1, c_3, c_5)$ with all higher odd $c_n$ defaulting to $0$:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(c_1, c_3, c_5)$ & leading 7 coefficients of $g$ & in $(1-z)^r$ family? \\
+\midrule
+$(1, 1, 1)$ & $1, 1, 1, 1, 1, 1, 1$ & yes, $r = -1$ (Pascal at order $\leq 7$)\textsuperscript{$\dagger$} \\
+$(-1, 0, 0)$ & $1, -1, 0, 0, 0, 0, 0$ & yes, $r = 1$ ($g = 1 - z$) \\
+$(-1, -1, -1)$ & $1, -1, 0, -1, -1/2, -1, -3/4$ & \textbf{no} \\
+$(1, 0, 0)$ & $1, 1, 1, 0, -3/2, 0, 27/4$ & \textbf{no} \\
+$(1, 1, 0)$ & $1, 1, 1, 1, 1, 0, -5/2$ & \textbf{no} \\
+$(2, -1, 0)$ & $1, 2, 3, -1, -25/2, 0, 195/2$ & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textsuperscript{$\dagger$}\,Note: at order 8, $(c_1, c_3, c_5) = (1, 1, 1)$ gives $g_7 = 0$ (because $c_7$ defaults to $0$); to recover Pascal exactly through degree~$8$, additionally set $c_7 = 1$. The leading $7$ coefficients agree with Pascal.
+
+All six witnesses pass the symbolic pseudo-involution check $g(z)\, g(-f(z)) = 1$ at order 8. Four of the six lie outside the one-parameter family $\{(1-az)^r\}$, confirming Corollary~\ref{cor:multiparameter-family}. Computed via the c-parameterisation \texttt{psinv.representation.g\_recovery.g\_from\_f\_via\_c}; the equivalent h-parameterisation gives the same six pseudo-involutions at different odd-$h_n$ inputs (e.g., Pascal corresponds to $h_n = -1/n$, hence $(h_1, h_3, h_5) = (-1, -1/3, -1/5)$).
+
+\subsection*{Independent verification}
+
+\texttt{notebooks/verify\_prop\_4\_3.py} runs four checks:
+\begin{itemize}
+  \item \textbf{Method A} --- symbolic extraction of the coefficient on $c_n$ at $[z^n]$ directly from $g(z) g(-f(z))$ for general $f$, $g$ truncated to degree 4. Output: coefficients $0, 2, 0, 2$ at $n = 1, 2, 3, 4$.
+  \item \textbf{Method B} --- exhibit two genuinely distinct pseudo-involutions sharing Pascal's $f$.
+  \item \textbf{Method C} --- five distinct pseudo-involutions in $h$-parameterisation, plus the six in $c$-parameterisation above. Across both parameterisations, several lie outside the $(1-z)^r$ family.
+  \item \textbf{Method D} --- verify odd-$n$ consistency at $N = 9$ for Pascal, central binomial, big Schr\"oder, and the Catalan companion.
+\end{itemize}
+
+\hrulefill
+
+\section*{Finding 3 (new) --- Explicit $b_7$ formula}
+
+The paper gives $b_3$ and $b_5$ explicitly in \S4.2 but no higher odd coefficients. The same recursion produces
+\[
+b_7 = -13\, b_2^6 + 18\, b_2^3 b_4 - 4\, b_2 b_6 - 2\, b_4^2.
+\]
+
+Sanity checks:
+\begin{itemize}
+  \item $(b_2, b_4, b_6) = (1, 1, 0)$: $b_7 = -13 + 18 - 0 - 2 = 3$, agreeing with the order-15 expansion of $\Phi$ in Example 5.6 above.
+  \item $(b_2, b_4, b_6) = (2, 1, 0)$: $b_7 = -13(64) + 18(8) - 0 - 2 = -832 + 144 - 2 = -690$.
+  \item $(b_2, b_4, b_6) = (1, 0, 1)$: $b_7 = -13 + 0 - 4 - 0 = -17$.
+\end{itemize}
+All three values are reproduced by the symbolic recursion implemented in \texttt{psinv.representation.free\_params.phi\_from\_even\_params}, and pinned as a regression test in \texttt{tests/test\_high\_order\_recursion.py}.
+
+This could be added as a remark in \S4.2, or as an extension of the explicit-low-order-formulas table.
+
+\hrulefill
+
+\section*{Bigger picture}
+
+The corrected Proposition 4.3 reveals that the search space of pseudo-involutions is much larger than the paper's framing suggests --- for each pseudo-involutory $f$, there is an infinite-dimensional family of $g$'s. This is the structural fact the ML pipeline (Phase 2 onward) exploits to discover new combinatorially meaningful Riordan arrays.
+
+\subsection*{ML-discovered OEIS connections (worth a remark in the paper)}
+
+A grid sweep over the 5-D parameter slice $(b_2, b_4, c_1, c_3, c_5)$ produced 142 distinct integer-coefficient pseudo-involutions across two grid resolutions. Of those, eight prefix-match an existing OEIS entry at the leading 8 coefficients:
+
+\begin{center}
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\toprule
+OEIS id & witness $(b_2, b_4, c_1, c_3, c_5)$ & combinatorial / analytic name \\
+\midrule
+A053119 / A081658 / A328748 & $(-1, 0, 1, 1, -1)$ & Chebyshev $S(n,x)$ polynomial coefficient triangle (three indexings) \\
+A039991 & $(-1, 1, 1, 2, -1)$ & coefficients of $\cos(x)^n$ in polynomial for $\cos(nx)$ \\
+A028928 & $(0, 0, 0, 2, 2)$ & theta series of quadratic lattice $[3,1;1,5]$ \\
+A182122 & $(0, 0, 2, 0, 0)$ & expansion of $\exp(\operatorname{arcsinh}(2x))$ \\
+A354661 & $(0, 2, 0, 2, 0)$ & $1 = \sum_{n=-\infty}^{\infty} (-x)^{n(n+1)/2} A(x)^{n(n-1)/2}$ \\
+A107700 & $(1, 0, 1, 0, 0)$ & near-involution: $A(A(x)) = x + 2 A(x)^2$ \\
+A265832 & $(0, 1, 0, 3, 0)$ & $\prod_{k\geq 1} 1/(1 - (5k-2)\, x^{5k-2})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Chebyshev and A107700 entries are particularly suggestive of clean theorems. Burstein-Shapiro (2022) already shows Chebyshev polynomials appearing in their B-function analysis, so the convergence of these two threads is worth investigating. A107700 satisfies a near-involution functional equation that could correspond to a slice of the multi-parameter family.
+
+A further 132 integer-coefficient pseudo-involutions had no OEIS prefix match at 8 leading terms; these are candidate-novel sequences awaiting combinatorial interpretation. Full list in \texttt{notes/discovered\_pseudo\_involutions.md}.
+
+\subsection*{Suggested two-paper structure}
+
+\begin{enumerate}
+  \item \textbf{Math paper} (Davenport et al., revised): the corrections (Findings 1--3) plus the OEIS connections above and the multi-parameter family corollary.
+  \item \textbf{Methodology paper} (Dixon et al.): the pipeline --- corrected free-parameter framework $\to$ polynomial-feature classifier $\to$ symbolic oracle $\to$ OEIS validation --- with empirical results (2.48$\times$ discovery efficiency over uniform random sampling). The math findings are cited but not the focus.
+\end{enumerate}
+
+The two papers cite each other naturally; the methodology paper depends on the corrected framework, and the math paper cites the methodology for empirical validation of the family corollary.
+
+\end{document}

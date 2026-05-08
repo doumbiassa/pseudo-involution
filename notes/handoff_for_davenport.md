@@ -63,7 +63,7 @@ Methods A and B independently produce `b_5 = 2 b_2^4 - 3 b_2 b_4`. Method C conf
 \textbf{Example 5.6.} Set $b_2 = 1$, $b_4 = 1$, and $b_{2k} = 0$ for $k \geq 3$.
 The recursion of Theorem 4.1 then yields
 \[ \Phi(z) = -z + z^2 - z^3 + z^4 - z^5 + 3 z^7 - 26 z^9 + 343 z^{11} - 6251 z^{13} + 150611 z^{15} + \cdots \]
-and $f(z) = \Phi(-z) = z + z^2 + z^3 + z^4 + z^5 + 3 z^7 + 26 z^9 + 343 z^{11} + \cdots$.
+and $f(z) = \Phi(-z) = z + z^2 + z^3 + z^4 + z^5 - 3 z^7 + 26 z^9 - 343 z^{11} + 6251 z^{13} - 150611 z^{15} + \cdots$.
 ```
 
 (All odd coefficients of `Φ` come from the recursion; even coefficients are 0 except `b_2 = b_4 = 1`.)

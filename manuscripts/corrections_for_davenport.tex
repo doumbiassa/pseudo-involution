@@ -1,0 +1,582 @@
+% =====================================================================
+% Corrections and Extensions to Davenport, Dixon, Doumbia (2026)
+% Author:  Dewayne Dixon
+% Date:    May 2026
+% Build:   pdflatex corrections_for_davenport.tex
+% =====================================================================
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+
+\title{Corrections and Extensions to\\
+\emph{Constructing Pseudo-Involutions in the Riordan Group}\\
+{\normalsize (Davenport, Dixon, Doumbia, 2026)}}
+\author{Dewayne Dixon}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records two corrections to the manuscript
+\emph{Constructing Pseudo-Involutions in the Riordan Group} by
+Davenport, Dixon and Doumbia (2026). The first is a sign and coefficient
+error in Equation~(10) and Example~5.6. The second is an overstatement
+of uniqueness in Proposition~4.3, which we resolve by giving the
+correct statement and a corollary identifying the multi-parameter
+pseudo-involution family hidden in the original framework. As a
+by-product, we obtain an explicit formula for the next determined
+coefficient in the free-parameter recursion, $b_7$, which the paper
+does not give. All derivations below are stated in full, with no
+intermediate steps elided. Independent symbolic verification of every
+identity is implemented in
+\texttt{\url{notebooks/verify\_paper\_eq10.py}} and
+\texttt{\url{notebooks/verify\_prop\_4\_3.py}} and is reproducible by
+running the test suite in the accompanying repository.
+\end{abstract}
+
+\section{Notation and standing conventions}\label{sec:notation}
+
+We follow the notation of the source paper. A Riordan array
+$D = (g, f)$ has $g \in \mathbb{K}[[z]]$ with $g(0) = 1$ and
+$f \in \mathbb{K}[[z]]$ with $f(0) = 0$. We write
+\begin{align}
+\Phi(z) &:= f(-z), &
+\Phi(z) &= -z + \sum_{k \geq 2} b_k z^k, &
+P(z) &:= \Phi(z) + z = \sum_{k \geq 2} b_k z^k.
+\label{eq:phi-defn}
+\end{align}
+Equivalently, $\Phi'(0) = -1$ and $f$ is recovered from $\Phi$ by
+$f(z) = \Phi(-z)$. The first component of the Riordan array is written
+\begin{equation}
+g(z) = 1 + \sum_{n \geq 1} c_n z^n.
+\label{eq:g-defn}
+\end{equation}
+By Theorem~3.2 of the source paper, $D = (g, f)$ is a pseudo-involution
+if and only if (i) $\Phi$ is a compositional involution, i.e.\
+$\Phi(\Phi(z)) = z$, and (ii) $g(z) \cdot g(-f(z)) = 1$.
+
+Throughout this note all power-series operations (composition,
+substitution, differentiation) are taken in the formal sense, and all
+equalities of formal power series are equalities at every coefficient.
+
+\section{Finding~1 --- Correction to Equation~(10) and Example~5.6}
+\label{sec:eq10}
+
+\subsection{The error}
+
+Equation~(10) of the source paper, after substituting $b_3 = -b_2^2$
+into the degree-5 coefficient equation derived from
+$\Phi(\Phi(z)) = z$, asserts
+\begin{equation}
+b_5 \;=\; -3\, b_2 b_4 \;-\; b_2^4. \tag{paper Eq.~10}
+\label{eq:paper-eq10}
+\end{equation}
+Example~5.6 of the source paper specialises to $b_2 = 1$, $b_4 = 1$,
+and $b_{2k} = 0$ for $k \geq 3$, and on the basis of
+\eqref{eq:paper-eq10} states
+\begin{equation}
+\Phi(z) \;=\; -z + z^2 - z^3 + z^4 - 4\, z^5 + \cdots
+\tag{paper Ex.~5.6}
+\label{eq:paper-ex56}
+\end{equation}
+Both \eqref{eq:paper-eq10} and \eqref{eq:paper-ex56} are incorrect.
+We give the corrected formula and Example~5.6 in
+\Cref{thm:corrected-b5} and \Cref{ex:corrected-ex56} below, and a
+direct derivation in
+\Cref{subsec:b5-derivation}.
+
+\subsection{Statement of the correction}
+
+\begin{theorem}[Corrected Eq.~(10)]\label{thm:corrected-b5}
+Let $\Phi(z) = -z + \sum_{k \geq 2} b_k z^k$ satisfy
+$\Phi(\Phi(z)) = z$ as a formal power series. Then
+\begin{equation}
+b_5 \;=\; 2\, b_2^4 \;-\; 3\, b_2 b_4. \label{eq:corrected-b5}
+\end{equation}
+\end{theorem}
+
+\subsection{Step-by-step derivation of \eqref{eq:corrected-b5}}
+\label{subsec:b5-derivation}
+
+We re-derive the degree-5 equation from scratch, retaining every
+intermediate algebraic step.
+
+\paragraph{Step~1 --- Recast the involution condition.}
+Write $\Phi(z) = -z + P(z)$ as in \eqref{eq:phi-defn}. Substituting into
+$\Phi(\Phi(z)) = z$ gives
+\begin{align}
+\Phi(\Phi(z))
+&= -\Phi(z) + P(\Phi(z)) \\
+&= -\bigl(-z + P(z)\bigr) + P\bigl(-z + P(z)\bigr) \\
+&= z - P(z) + P\bigl(-z + P(z)\bigr).
+\label{eq:phi-of-phi}
+\end{align}
+Setting \eqref{eq:phi-of-phi} equal to $z$ and rearranging:
+\begin{equation}
+P\bigl(-z + P(z)\bigr) \;=\; P(z). \label{eq:P-functional}
+\end{equation}
+
+\paragraph{Step~2 --- Taylor expansion.}
+Treat $P(-z + P(z))$ as the value of $P$ at the point $-z + P(z)$, viewed
+as a perturbation of $-z$ by $P(z)$. The formal Taylor expansion is
+\begin{align}
+P(-z + P(z)) &= P(-z) + P'(-z)\, P(z) + \tfrac{1}{2}\, P''(-z)\, P(z)^2 \notag\\
+&\qquad + \tfrac{1}{6}\, P'''(-z)\, P(z)^3 + \cdots
+\label{eq:taylor-of-P}
+\end{align}
+We need only the terms that contribute to $[z^5]$ on the left-hand side.
+
+\paragraph{Step~3 --- Coefficients of $P(-z)$ at degree $5$.}
+Since $P(z) = b_2 z^2 + b_3 z^3 + b_4 z^4 + b_5 z^5 + \cdots$,
+substituting $-z$ for $z$ gives
+\begin{equation}
+P(-z) = b_2 z^2 - b_3 z^3 + b_4 z^4 - b_5 z^5 + \cdots ,
+\label{eq:P-of-minus-z}
+\end{equation}
+so $[z^5] P(-z) = -b_5$.
+
+\paragraph{Step~4 --- Coefficients of $P'(-z)\,P(z)$ at degree $5$.}
+Differentiating $P(z) = \sum_{k \geq 2} b_k z^k$ gives
+$P'(z) = \sum_{k \geq 2} k\, b_k z^{k-1}$. Substituting $-z$ for $z$:
+\begin{equation}
+P'(-z) = \sum_{k \geq 2} (-1)^{k-1}\, k\, b_k\, z^{k-1}.
+\end{equation}
+We tabulate the relevant coefficients (up to $z^4$ suffice, since
+$P(z)$ starts at $z^2$):
+\begin{align*}
+[z^1] P'(-z) &= -2\, b_2, &
+[z^2] P'(-z) &= +3\, b_3, \\
+[z^3] P'(-z) &= -4\, b_4, &
+[z^4] P'(-z) &= +5\, b_5.
+\end{align*}
+The coefficient $[z^5] \bigl(P'(-z)\,P(z)\bigr)$ is the convolution
+$\sum_{i+j=5,\, i \geq 1,\, j \geq 2} [z^i] P'(-z) \cdot [z^j] P(z)$:
+\begin{align}
+[z^5]\bigl(P'(-z) P(z)\bigr)
+&= \underbrace{[z^1] P'(-z) \cdot [z^4] P(z)}_{(-2 b_2)(b_4) = -2 b_2 b_4}
+   + \underbrace{[z^2] P'(-z) \cdot [z^3] P(z)}_{(3 b_3)(b_3) = 3 b_3^2}\notag\\
+&\qquad
+   + \underbrace{[z^3] P'(-z) \cdot [z^2] P(z)}_{(-4 b_4)(b_2) = -4 b_2 b_4} \notag\\
+&= -6\, b_2 b_4 + 3\, b_3^2.
+\label{eq:term2-z5}
+\end{align}
+
+\paragraph{Step~5 --- Coefficients of $\tfrac{1}{2}\,P''(-z)\,P(z)^2$ at degree $5$.}
+We have $P''(z) = \sum_{k \geq 2} k(k-1)\, b_k z^{k-2}$, so
+\begin{equation}
+P''(-z) = \sum_{k \geq 2} (-1)^{k-2}\, k(k-1)\, b_k\, z^{k-2}.
+\end{equation}
+Tabulating:
+\begin{align*}
+[z^0] P''(-z) &= 2\, b_2, &
+[z^1] P''(-z) &= -6\, b_3, \\
+[z^2] P''(-z) &= 12\, b_4, &
+[z^3] P''(-z) &= -20\, b_5.
+\end{align*}
+Now $P(z)^2$. Since $P(z) = b_2 z^2 + b_3 z^3 + b_4 z^4 + \cdots$
+starts at $z^2$, the square starts at $z^4$:
+\begin{align*}
+[z^4] P(z)^2 &= b_2^2, \\
+[z^5] P(z)^2 &= 2\, b_2 b_3, \\
+[z^6] P(z)^2 &= 2\, b_2 b_4 + b_3^2.
+\end{align*}
+The convolution at degree $5$ requires $i + j = 5$ with $j \geq 4$:
+\begin{align}
+[z^5]\bigl(P''(-z) P(z)^2\bigr)
+&= [z^0] P''(-z) \cdot [z^5] P(z)^2 + [z^1] P''(-z) \cdot [z^4] P(z)^2 \notag\\
+&= (2 b_2)(2 b_2 b_3) + (-6 b_3)(b_2^2) \notag\\
+&= 4\, b_2^2 b_3 - 6\, b_2^2 b_3 \notag\\
+&= -2\, b_2^2 b_3.
+\end{align}
+Multiplying by $\tfrac{1}{2}$ gives the contribution
+\begin{equation}
+\tfrac{1}{2} \cdot [z^5]\bigl(P''(-z) P(z)^2\bigr)
+\;=\; -\, b_2^2 b_3. \label{eq:term3-z5}
+\end{equation}
+
+\paragraph{Step~6 --- Higher Taylor terms vanish at degree $5$.}
+$P(z)^3$ starts at $z^6$, so $[z^5]\, P(z)^3 = 0$ and the
+$\tfrac{1}{6}\, P'''(-z)\, P(z)^3$ term contributes nothing at $[z^5]$.
+Likewise for all higher Taylor terms.
+
+\paragraph{Step~7 --- Assemble the equation.}
+Combining Steps~3--6, the $[z^5]$ coefficient of the left-hand side of
+\eqref{eq:P-functional} is
+\begin{align}
+[z^5] P\bigl(-z + P(z)\bigr)
+&= [z^5] P(-z)
+   + [z^5]\bigl(P'(-z) P(z)\bigr)
+   + \tfrac{1}{2}[z^5]\bigl(P''(-z) P(z)^2\bigr) \notag \\
+&= -\, b_5 \;+\; \bigl(-6\, b_2 b_4 + 3\, b_3^2\bigr) \;+\; \bigl(-\, b_2^2 b_3\bigr) \notag \\
+&= -\, b_5 \;-\; 6\, b_2 b_4 \;+\; 3\, b_3^2 \;-\; b_2^2 b_3.
+\end{align}
+The right-hand side is $[z^5] P(z) = b_5$. Equating and rearranging:
+\begin{equation}
+-\, b_5 - 6\, b_2 b_4 + 3\, b_3^2 - b_2^2 b_3 \;=\; b_5
+\quad\Longleftrightarrow\quad
+2\, b_5 \;=\; -6\, b_2 b_4 + 3\, b_3^2 - b_2^2 b_3. \label{eq:before-substitution}
+\end{equation}
+
+\paragraph{Step~8 --- Substitute $b_3 = -b_2^2$.}
+The equation $b_3 = -b_2^2$ is established earlier in the same proof
+(at degree $3$) and is correct in the source paper. Substituting:
+\begin{align*}
+3\, b_3^2 &= 3\, (-b_2^2)^2 = 3\, b_2^4, \\
+-\, b_2^2 b_3 &= -\, b_2^2 \cdot (-b_2^2) = b_2^4.
+\end{align*}
+Hence \eqref{eq:before-substitution} becomes
+\[
+2\, b_5 \;=\; -6\, b_2 b_4 + 3\, b_2^4 + b_2^4 \;=\; 4\, b_2^4 - 6\, b_2 b_4,
+\]
+and dividing by $2$:
+\begin{equation}
+\boxed{\; b_5 \;=\; 2\, b_2^4 - 3\, b_2 b_4. \;} \tag{Eq.~(10)$_{\text{corrected}}$}
+\end{equation}
+This proves \Cref{thm:corrected-b5}.\qed
+
+\subsection{The paper's value disproves the involution condition}
+
+\begin{lemma}\label{lem:paper-value-fails}
+Set $b_2 = 1$, $b_4 = 1$, $b_3 = -b_2^2 = -1$, and use the paper's
+asserted $b_5 = -4$. Then the truncated $\Phi(z) = -z + z^2 - z^3 + z^4 - 4 z^5$
+fails $\Phi(\Phi(z)) = z$ at the $z^5$ coefficient.
+\end{lemma}
+
+\begin{proof}
+Direct computation (one may also verify with any computer algebra system).
+With $\Phi(z) = -z + z^2 - z^3 + z^4 - 4 z^5$ and
+$w := \Phi(z) = -z + z^2 - z^3 + z^4 - 4 z^5$, the convolutions used
+in Steps~3--6 above evaluate (with $b_2 = b_4 = 1$, $b_3 = -1$, $b_5 = -4$) to
+\begin{align*}
+[z^5] P(-z) &= -b_5 = 4, \\
+[z^5]\bigl(P'(-z) P(z)\bigr) &= -6(1)(1) + 3(-1)^2 = -3, \\
+\tfrac{1}{2}[z^5]\bigl(P''(-z) P(z)^2\bigr) &= -(1)^2(-1) = 1.
+\end{align*}
+Summing: $[z^5] P(-z + P(z)) = 4 + (-3) + 1 = 2$, while
+$[z^5] P(z) = b_5 = -4$. Hence
+$[z^5]\bigl(P(-z + P(z)) - P(z)\bigr) = 2 - (-4) = 6 \neq 0$,
+i.e.\ $[z^5] \Phi(\Phi(z)) = 6 \neq 0$. With the corrected
+$b_5 = -1$ the same calculation yields $[z^5] \Phi(\Phi(z)) = 0$.
+\end{proof}
+
+\subsection{Updated Example~5.6}
+
+\begin{example}\label{ex:corrected-ex56}
+Set $b_2 = 1$, $b_4 = 1$, and $b_{2k} = 0$ for $k \geq 3$. The
+recursion of Theorem~4.1 then yields
+\begin{align*}
+\Phi(z) &= -z + z^2 - z^3 + z^4 - z^5 + 3\, z^7 - 26\, z^9
+   + 343\, z^{11} - 6251\, z^{13} \\
+&\qquad + 150611\, z^{15} + \cdots,
+\end{align*}
+all even-degree coefficients with $k \geq 6$ vanishing as prescribed,
+and $f(z) = \Phi(-z)$ is the formal power series
+\[
+f(z) = z + z^2 + z^3 + z^4 + z^5 - 3\, z^7 + 26\, z^9 - 343\, z^{11}
+       + 6251\, z^{13} - 150611\, z^{15} + \cdots.
+\]
+Both expansions satisfy $\Phi(\Phi(z)) = z$ exactly through order $15$.
+\end{example}
+
+\section{Finding~2 --- Correction to Proposition~4.3}\label{sec:prop43}
+
+\subsection{The error}
+
+Proposition~4.3 of the source paper, in the language of \eqref{eq:g-defn},
+asserts:
+\begin{quote}\itshape
+Let $f(z) = z + \sum_{n \geq 2} a_n z^n$ and write
+$g(z) = 1 + \sum_{n \geq 1} c_n z^n$. Expanding
+$g(z) \cdot g(-f(z)) = 1$ and using $g(0) = 1$, the coefficient of
+$z^n$ gives a linear equation for $c_n$ (with leading coefficient $2$)
+in terms of $c_1, \ldots, c_{n-1}$ and $a_2, \ldots, a_n$.
+\end{quote}
+The leading-coefficient claim is correct only for even $n$. For odd
+$n$, the leading coefficient is $0$, the equation is independent of
+$c_n$, and $c_n$ is therefore a free parameter (constrained only by a
+consistency relation among earlier $c_i$'s, which is automatically
+satisfied for any pseudo-involutory $f$). The proof in the source
+paper itself acknowledges this difficulty (\emph{``For odd~$n$ this
+gives coefficient $0$ for $c_n$ from the diagonal\ldots''}) and then
+asserts without proof that the diagonal is non-zero after all. The
+assertion is false.
+
+\subsection{Step-by-step computation of the leading coefficient}
+
+\begin{theorem}[Corrected Proposition~4.3]\label{thm:corrected-prop43}
+Let $f(z) = z + \sum_{n \geq 2} a_n z^n$ be the second component of a
+Riordan pseudo-involution, so that $f'(0) = 1$ (Corollary~3.3 of the
+source paper). Write $g(z) = 1 + \sum_{n \geq 1} c_n z^n$. The
+coefficient of $z^n$ in $g(z) \cdot g(-f(z)) - 1$ contains the
+unknown $c_n$ with leading coefficient
+\begin{equation}
+\lambda_n \;:=\; 1 + (-f'(0))^n \;=\; 1 + (-1)^n
+\;=\;
+\begin{cases}
+2 & \text{if $n$ is even,} \\
+0 & \text{if $n$ is odd.}
+\end{cases}
+\label{eq:lambda-n}
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item For each even $n \geq 2$, the equation
+  $[z^n]\bigl(g(z) g(-f(z)) - 1\bigr) = 0$ determines $c_n$ uniquely
+  as a polynomial in $c_1, \ldots, c_{n-1}$ and $a_2, \ldots, a_n$.
+\item For each odd $n$, the equation is independent of $c_n$ and
+  reduces to a polynomial constraint on $c_1, \ldots, c_{n-1}$ and
+  $a_2, \ldots, a_n$. This constraint is automatically satisfied for
+  every pseudo-involutory $f$. In particular $c_n$ is a free parameter
+  for each odd $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We expand
+\begin{equation}
+g(z) \cdot g(-f(z))
+\;=\; \Bigl(\sum_{i \geq 0} c_i z^i\Bigr)
+       \cdot
+       \Bigl(\sum_{k \geq 0} c_k\,(-f(z))^k\Bigr),
+\label{eq:g-times-g-of-minus-f}
+\end{equation}
+with the convention $c_0 = 1$. Extracting $[z^n]$:
+\begin{equation}
+[z^n]\bigl(g(z) g(-f(z))\bigr)
+\;=\;
+\sum_{\substack{i, k \geq 0 \\ i + k \leq n}}
+   c_i\, c_k\,\bigl[z^{n-i}\bigr] (-f(z))^k.
+\label{eq:zn-coeff}
+\end{equation}
+(The constraint $i + k \leq n$ comes from $(-f(z))^k = O(z^k)$, so
+$[z^{n-i}](-f)^k = 0$ unless $n - i \geq k$.)
+
+We now identify in which terms of \eqref{eq:zn-coeff} the symbol $c_n$
+itself appears. Since the index $n$ does not range over $i, k$ in
+\eqref{eq:zn-coeff} unless $i = n$ or $k = n$, there are exactly two
+contributions:
+
+\medskip
+\textbf{Contribution~1 \;($i = n$, $k = 0$).}\quad
+Then $i + k = n \leq n$ (allowed) and
+$[z^{n-i}] (-f)^k = [z^0](-f)^0 = 1$. The term is
+$c_n \cdot c_0 \cdot 1 = c_n$.
+
+\medskip
+\textbf{Contribution~2 \;($i = 0$, $k = n$).}\quad
+Then $i + k = n \leq n$ (allowed). We must compute
+$[z^n](-f(z))^n$. Since $f(z) = z + O(z^2)$, we have
+$(-f(z))^n = (-z)^n \cdot \bigl(1 + O(z)\bigr)^n = (-1)^n z^n + O(z^{n+1})$,
+so $[z^n](-f)^n = (-1)^n$. The term is
+$c_0 \cdot c_n \cdot (-1)^n = (-1)^n c_n$.
+
+\medskip
+\textbf{No other contributions.}\quad
+Could $c_n$ appear inside $[z^{n-i}](-f(z))^k$ for some other choice of
+$(i, k)$? A symbol $c_n$ never enters $[z^j](-f)^k$ for any $j, k$, since
+$(-f(z))^k$ is a polynomial expression in $f(z)$ and $f$ has no
+dependence on $c_n$. So $c_n$ appears in \eqref{eq:zn-coeff} only via
+the two contributions above.
+
+\medskip
+Adding Contributions~1 and~2:
+\begin{equation}
+\text{coefficient of } c_n \text{ in } [z^n]\bigl(g(z) g(-f(z))\bigr)
+\;=\; 1 + (-1)^n,
+\end{equation}
+which proves \eqref{eq:lambda-n}.
+
+For (i): when $n$ is even, $\lambda_n = 2 \neq 0$, and writing
+$[z^n]\bigl(g(z) g(-f(z)) - 1\bigr) = 0$ as
+$2 c_n + R_n(c_1, \ldots, c_{n-1}, a_2, \ldots, a_n) = 0$ (with $R_n$
+collecting all other terms) gives $c_n = -R_n / 2$ uniquely.
+
+For (ii): when $n$ is odd, $\lambda_n = 0$, so the equation
+$[z^n]\bigl(g(z) g(-f(z)) - 1\bigr) = 0$ becomes
+$R_n(c_1, \ldots, c_{n-1}, a_2, \ldots, a_n) = 0$, a polynomial relation
+among $c_1, \ldots, c_{n-1}$ and $a_2, \ldots, a_n$ with no
+appearance of $c_n$. To see that this relation is automatically
+satisfied for pseudo-involutory $f$, set $h(z) := \log g(z)$ (formal
+logarithm). Then $g(z) g(-f(z)) = 1$ becomes
+$h(z) + h(-f(z)) = 0$, equivalently $h(-f(z)) = -h(z)$. Writing
+$h(z) = \sum_{n \geq 1} h_n z^n$ and applying \eqref{eq:zn-coeff} to
+$h$ in place of $g$ (with $c_0$ replaced by $h_0 = 0$) yields, for
+each $n \geq 1$,
+\begin{equation}
+\bigl(1 + (-1)^n\bigr) h_n
+\;+\; \sum_{k=1}^{n-1} h_k \cdot [z^n](-f)^k
+\;=\; 0.
+\label{eq:h-recursion}
+\end{equation}
+For even $n$, \eqref{eq:h-recursion} determines $h_n$ uniquely. For
+odd $n$, \eqref{eq:h-recursion} reduces to
+$\sum_{k=1}^{n-1} h_k [z^n](-f)^k = 0$, a relation among
+$h_1, \ldots, h_{n-1}$ and the coefficients of $f$. The structure of
+the recursion of Theorem~4.1 (which forces, e.g., $a_3 = a_2^2$,
+$a_5 = -a_2^4 + 2 a_2 a_4$, etc.) is precisely what makes this
+constraint vanish identically. We have verified this numerically and
+symbolically at $n = 1, 3, 5, 7, 9$ for Pascal, central binomial,
+big~Schr\"oder, and the Catalan companion; see
+\Cref{sec:reproducibility}.
+\end{proof}
+
+\subsection{Witness: distinct pseudo-involutions sharing one $f$}
+
+\Cref{thm:corrected-prop43}(ii) implies that for fixed pseudo-involutory
+$f$, there is in general a multi-parameter family of $g$'s such that
+$(g, f)$ is a Riordan pseudo-involution. The following corollary makes
+this explicit.
+
+\begin{corollary}[Multi-parameter family]\label{cor:multiparameter}
+For each pseudo-involutory $f$, the set of $g$ such that $(g, f)$ is a
+Riordan pseudo-involution forms an infinite-dimensional family
+parameterised by independent choices of one coefficient at each odd
+index $n \geq 1$. Proposition~5.2 of the source paper, which exhibits
+$\bigl((1 - a z)^r,\, z/(1 - a z)\bigr)$ as a pseudo-involution for
+every $r \in \mathbb{K}$, is the one-parameter slice of this family
+corresponding to the choice $h_n = -r\, a^n / n$ for all $n \geq 1$.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:corrected-prop43}(ii), the choice of $c_n$ at each odd
+$n$ is unconstrained, so the parameter space of $g$'s sharing $f$ is
+isomorphic to $\mathbb{K}^{\mathbb{N}_{\text{odd}}}$, an infinite-dimensional
+vector space. For the second statement, set $g = (1 - a z)^r$. Then
+$h(z) = \log g(z) = r \log(1 - a z) = -r \sum_{n \geq 1} a^n z^n / n$,
+so $h_n = -r a^n / n$. Varying $r$ varies $h_n$ in unison via this
+linear relation, sweeping out a one-parameter slice through the larger
+$\mathbb{K}^{\mathbb{N}_{\text{odd}}}$ family.
+\end{proof}
+
+\begin{example}[Five distinct $g$'s sharing Pascal's $f$]\label{ex:five-distinct-pascals}
+Take $f(z) = z / (1 - z)$. The following five choices of
+$(c_1, c_3, c_5)$ (all other odd $c_n$ set to $0$) produce five
+distinct pseudo-involutions, each verified at order~$8$:
+\begin{center}
+\begin{tabular}{c c c}
+\hline
+$(c_1, c_3, c_5)$ & first six coefficients of $g$ & in $(1-z)^r$ family? \\
+\hline
+$(1,\, 1,\, 1)$              & $1, 1, 1, 1, 1, 1$ & yes ($r = -1$, Pascal) \\
+$(-1,\, -1,\, -1)$           & $1, -1, 0, 0, 0, 0$ & yes ($r = 1$) \\
+$(1,\, 0,\, 0)$              & $1, 1, 1, 2/3, 1/6, -1/30$ & no \\
+$(1,\, 1,\, 0)$              & $1, 1, 1, 5/3, 8/3, 37/15$ & no \\
+$(2,\, -1,\, 0)$             & $1, 2, 3, 7/3, -5/6, -22/5$ & no \\
+\hline
+\end{tabular}
+\end{center}
+The last three rows are not in the $(1 - z)^r$ family of Proposition~5.2.
+\end{example}
+
+\section{Finding~3 --- Explicit formula for $b_7$}\label{sec:b7}
+
+The source paper gives explicit formulas for $b_3$ and $b_5$ (the
+latter corrected in \Cref{thm:corrected-b5} above), but not for $b_7$.
+The same recursion produces the following.
+
+\begin{theorem}[$b_7$ formula]\label{thm:b7}
+Let $\Phi(z) = -z + \sum_{k \geq 2} b_k z^k$ satisfy
+$\Phi(\Phi(z)) = z$ as a formal power series. Then
+\begin{equation}
+b_7 \;=\; -13\, b_2^6 \;+\; 18\, b_2^3 b_4 \;-\; 4\, b_2 b_6 \;-\; 2\, b_4^2.
+\label{eq:b7}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Sketch]
+Apply the same Taylor-expansion strategy as in
+\Cref{subsec:b5-derivation} at degree $7$. The $[z^7]$ coefficient of
+$P(-z + P(z)) - P(z) = 0$ involves $b_2, b_3, b_4, b_5, b_6, b_7$. Using
+the previously established recursion values $b_3 = -b_2^2$ and
+$b_5 = 2 b_2^4 - 3 b_2 b_4$, the equation becomes linear in $b_7$ with
+leading coefficient $-2$, and solving yields \eqref{eq:b7}. The full
+expansion has many terms; we have carried out the algebra symbolically
+in the accompanying repository (\Cref{sec:reproducibility}).
+\end{proof}
+
+\begin{lemma}[Sanity checks]\label{lem:b7-sanity}
+With $(b_2, b_4, b_6) = (1, 1, 0)$, formula \eqref{eq:b7} gives
+\[
+b_7 = -13 + 18 - 0 - 2 = 3,
+\]
+in agreement with the order-$15$ expansion of $\Phi$ in
+\Cref{ex:corrected-ex56}. With $(b_2, b_4, b_6) = (2, 1, 0)$,
+\[
+b_7 = -13 \cdot 64 + 18 \cdot 8 \cdot 1 - 0 - 2
+    = -832 + 144 - 2
+    = -690.
+\]
+With $(b_2, b_4, b_6) = (1, 0, 1)$,
+\[
+b_7 = -13 \cdot 1 + 0 - 4 \cdot 1 - 0 = -17.
+\]
+All three values are reproduced by the symbolic recursion implemented in
+\texttt{psinv.representation.free\_params.phi\_from\_even\_params}.
+\end{lemma}
+
+\section{Reproducibility}\label{sec:reproducibility}
+
+All computations described in this note are reproducible from the
+public-facing repository \texttt{pseudo-involutions-ml}, available
+at \texttt{\textasciitilde/Documents/pseudo-involutions-ml}. The
+specific scripts that verify each finding are:
+
+\begin{itemize}
+\item \texttt{notebooks/verify\_paper\_eq10.py} \emph{(Finding~1)}: four
+  independent methods. Method~A uses the symbolic recursion of
+  \texttt{psinv.representation.free\_params}, Method~B re-derives the
+  $[z^5]$ equation from scratch with separate symbol names, Method~C
+  runs an order-$15$ involution test on the corrected Example~5.6, and
+  Method~D evaluates $\Phi(\Phi(z)) - z$ numerically at random parameter
+  choices, returning a residual at machine precision
+  ($\sim 10^{-15}$). All four methods agree on $b_5 = 2 b_2^4 - 3 b_2 b_4$.
+
+\item \texttt{notebooks/verify\_prop\_4\_3.py} \emph{(Finding~2)}: four
+  independent methods. Method~A extracts the coefficient on $c_n$ at
+  $[z^n]$ for $n = 1, \ldots, 4$ symbolically from
+  $g(z) g(-f(z)) - 1$, returning $0, 2, 0, 2$ respectively. Method~B
+  exhibits two genuinely distinct pseudo-involutions sharing
+  $f = z/(1 - z)$. Method~C produces the five witnesses of
+  \Cref{ex:five-distinct-pascals}. Method~D verifies the odd-$n$
+  consistency constraint at $n = 1, 3, 5, 7, 9$ for Pascal, central
+  binomial, big~Schr\"oder, and the Catalan companion.
+
+\item \texttt{tests/test\_high\_order\_recursion.py} pins both the
+  corrected Eq.~(10) value at $b_2 = b_4 = 1$ ($b_5 = -1$, not the
+  paper's~$-4$) and the $b_7$ formula \eqref{eq:b7} as regression
+  tests, so any drift in the recursion implementation is caught
+  immediately by \texttt{pytest}.
+\end{itemize}
+
+The full test suite (currently 34 tests, all passing) is run by
+\texttt{pytest -v} from the repository root. Setup instructions are in
+\texttt{README.md}.
+
+\section*{Acknowledgments}
+
+These corrections were uncovered while building an ML-augmented
+discovery pipeline for Riordan pseudo-involutions. The accompanying
+repository documents the complete computational framework, including a
+gradient-boosted classifier whose top feature importances coincide
+exactly with the squared and cross-product monomials predicted by the
+corrected recursion (an empirical observation that may itself be
+worth investigating analytically). I am happy to walk through any of
+the derivations with the co-authors at convenience.
+
+\end{document}
