@@ -433,6 +433,48 @@ the wider grid, smaller than the $2.48\times$ in-distribution
 because $\{-3, -2, 3\}$ are out-of-training, but absolute discovery
 count is up by $35\%$.
 
+\subsection{Higher-order features and bigger training}\label{sec:bigger-data}
+
+Two natural directions for improvement are (a) higher-degree
+polynomial features that expose more of the recursion's algebraic
+structure (the corrected recursion contains $b_2^4$ in $b_5$ and
+$b_2^6$ in $b_7$, both of which are inaccessible to degree-2 features)
+and (b) more training data to support the additional features without
+overfitting. We tested both, with results that surprised us.
+
+We generated a second labelled training set on the grid
+$\{-2..2\}^5 = 5^5 = 3{,}125$ candidates (data path
+\texttt{training\_grid\_v2.json}, positive rate $0.272$) and trained
+two new GBM variants: (i) degree-2 polynomial features as before, and
+(ii) degree-3 polynomial features (55 features after expansion).
+Table~\ref{tab:bigger-data} reports test AUC on the standard
+70/15/15 split and production lift on the wider $\{-3..3\}^5$ grid.
+
+\begin{table}[t]
+\centering
+\caption{The bigger-training-data experiment: test AUC and OOD
+production lift for four GBM variants. Bigger training improves test
+AUC by $+0.09$ but \emph{degrades} OOD production lift by $\sim 30\%$.}
+\label{tab:bigger-data}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & training samples & test AUC & OOD lift on $\{-3..3\}^5$ \\
+\midrule
+deg-2 GBM (small) & 1024 & 0.853 & $\mathbf{1.92{\times}}$ \\
+deg-3 GBM (small) & 1024 & 0.850 & $\mathbf{2.05{\times}}$ \\
+deg-2 GBM (big)   & 3125 & 0.940 & $1.40{\times}$ \\
+deg-3 GBM (big)   & 3125 & 0.931 & $1.66{\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bigger-data hypothesis fails on the OOD production task. We
+analyse this surprising result in Section~\ref{sec:more-data-hurts}.
+The takeaway: the in-distribution headline of $2.48\times$ from
+Section~\ref{sec:results} is unchanged, and on the wider grid the
+$2.05\times$ lift comes from the small-data degree-3 model, not from
+the bigger-data variants.
+
 \section{Interpretability: feature importance recovers algebraic structure}
 \label{sec:interpretability}
 
@@ -557,6 +599,50 @@ limitation. Polynomial features expose the relevant interactions
 explicitly to the model, and gradient boosting then learns which of
 them carry decision information --- as the feature importances
 confirm.
+
+\subsection{When more data hurts: distribution-shift miscalibration}\label{sec:more-data-hurts}
+
+Section~\ref{sec:bigger-data} reported a counterintuitive finding:
+training on a $3{,}125$-sample grid raised held-out test AUC by $+0.09$
+(from $0.853$ to $0.940$) but \emph{degraded} production lift on the
+wider $\{-3..3\}^5$ grid by approximately $30\%$ (from $1.92\times$ to
+$1.40\times$ for degree-2 features). We attribute this to a
+distribution-shift miscalibration effect.
+
+The small-data training set was drawn from $\{-1..2\}^5$, which has a
+positive class rate of $20.3\%$. The big-data training set was drawn
+from $\{-2..2\}^5$, which has a higher positive class rate of $27.2\%$.
+Pseudo-involutions with integer-coefficient $g$ are
+disproportionately produced by parameter values close to zero
+because the recursion's products $b_2^k, b_2^j b_4, \ldots$ blow up
+quickly at large $|b_i|$, $|c_j|$. The wider test grid
+$\{-3..3\}^5$ contains many candidates at $|b_i| = 3$, where the
+empirical positive rate is much lower (approximately $15\%$).
+
+The big-data GBM is calibrated for a $27\%$ positive prior. When
+applied to a test distribution with $\sim 15\%$ positive prior, its
+high-confidence predictions are over-represented in the positive class
+relative to the truth, and many of its top-$K$ picks are false
+positives drawn from the {-3, +3} extremes of the test grid. The
+small-data GBM, calibrated for a $20\%$ positive prior, is closer to
+the test prior of $15\%$ and so makes fewer such errors.
+
+This is a well-known issue in domain adaptation: in-distribution
+test AUC measures rank quality conditional on the training class
+distribution, not absolute calibration on a different distribution.
+For combinatorial discovery problems where the test distribution
+genuinely differs from the training distribution --- as is typical
+when the goal is to extrapolate the search to a wider parameter
+space --- model selection should be based on production lift on a
+held-out portion of the target distribution, not on held-out AUC
+within the training distribution.
+
+\paragraph{Practical implication.}
+Future versions of this pipeline should hold out a small portion of
+the wider target grid (e.g.\ $50$ candidates from
+$\{-3..3\}^5 \setminus \{-2..2\}^5$) and compute production lift on
+that held-out OOD slice as the model-selection criterion, rather than
+in-distribution test AUC.
 
 \subsection{Limitations}
 
