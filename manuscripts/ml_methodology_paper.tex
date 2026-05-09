@@ -132,13 +132,14 @@ free-parameter recursion --- a structural interpretability result
 that the model recovered without any inductive bias
 (Section~\ref{sec:interpretability}).
 
-\item Among the 142 unique discovered sequences, 8 prefix-match
-existing OEIS entries, including a near-involution functional equation
-($A(A(x)) = x + 2 A(x)^2$, OEIS~A107700), three Chebyshev S-polynomial
-coefficient triangles (A053119/A081658/A328748), and an
-eta-quotient-style infinite product (A265832). The remaining 134
-sequences are candidates for new OEIS entries pending combinatorial
-identification (Section~\ref{sec:oeis}).
+\item Across all discovery runs, 357 unique verified pseudo-involution
+leftmost columns are produced; 9 prefix-match existing OEIS entries
+(including a near-involution functional equation
+$A(A(x)) = x + 2 A(x)^2$, OEIS~A107700; three Chebyshev S-polynomial
+coefficient triangle indexings A053119/A081658/A328748; and an
+eta-quotient-style infinite product A265832), and 348 are
+candidate-novel pending combinatorial identification
+(Section~\ref{sec:oeis}).
 
 \item We report two honest negative results: (a) a 3-d-latent VAE
 generator underperforms uniform random sampling on this small-data
@@ -535,6 +536,25 @@ random sampling for the same number of discoveries, while finding
 $216$ distinct integer-coefficient pseudo-involution leftmost columns
 in 4 minutes of verification time --- a discovery rate of one new
 verified pseudo-involution per second.
+
+\paragraph{Ensemble bias: novelty over OEIS rediscovery.}
+A subtle but informative property of the ensemble is that its
+$216$ discoveries contain only $2$ OEIS prefix-matches (both already
+found by single-model runs), even though the single small-data
+GBM finds $8$ OEIS connections at lower lift. The ensemble's higher
+lift therefore comes from \emph{exploration} of less-trodden parameter
+regions, not from \emph{rediscovery} of known sequences more
+efficiently. This is the right trade-off for combinatorial
+discovery: known OEIS entries are by definition already catalogued,
+so the value of the pipeline is measured by the candidate-novel
+sequences it surfaces. After deduplicating across all three discovery
+runs (single small grid, single wider GBM, ensemble), the project
+yields $\mathbf{357}$ unique verified integer-coefficient
+pseudo-involution leftmost columns, of which $9$ prefix-match OEIS
+entries and $\mathbf{348}$ are candidate-novel and await combinatorial
+identification. The full list is in
+\texttt{data/discoveries/all\_discoveries.json} and
+\texttt{notes/all\_discoveries.md}.
 
 \section{Interpretability: feature importance recovers algebraic structure}
 \label{sec:interpretability}
