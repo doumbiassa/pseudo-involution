@@ -1,0 +1,188 @@
+{
+  "data_path": "/Users/ddixon/Documents/pseudo-involutions-ml/data/discoveries/training_grid_v2.json",
+  "n_samples": 3125,
+  "results": {
+    "deg2_big": {
+      "config": {
+        "poly_degree": 2,
+        "poly_interaction_only": false,
+        "poly_include_bias": false,
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "early_stopping_rounds": 30,
+        "seed": 0
+      },
+      "test_metrics": {
+        "n_train": 2187,
+        "n_val": 469,
+        "n_test": 469,
+        "test_accuracy": 0.8614072494669509,
+        "test_auc": 0.9402263563049852,
+        "test_precision_pos": 0.7114093959731543,
+        "test_recall_pos": 0.828125,
+        "best_iteration": 248,
+        "best_val_auc": 0.9428152492668622,
+        "scale_pos_weight": 2.67563025210084,
+        "n_features_after_poly": 20
+      },
+      "feature_importances": [
+        [
+          "c_3^2",
+          0.16476649045944214
+        ],
+        [
+          "c_1^2",
+          0.16228044033050537
+        ],
+        [
+          "b_2^2",
+          0.131606787443161
+        ],
+        [
+          "b_4^2",
+          0.07205254584550858
+        ],
+        [
+          "c_5^2",
+          0.05975181981921196
+        ],
+        [
+          "b_2 c_1",
+          0.04453762248158455
+        ],
+        [
+          "b_4 c_3",
+          0.03737350180745125
+        ],
+        [
+          "b_2 c_5",
+          0.036292511969804764
+        ],
+        [
+          "c_1 c_5",
+          0.029775826260447502
+        ],
+        [
+          "c_3 c_5",
+          0.02771235629916191
+        ],
+        [
+          "b_4 c_5",
+          0.027355585247278214
+        ],
+        [
+          "b_2 c_3",
+          0.02711879089474678
+        ],
+        [
+          "b_4 c_1",
+          0.024955254048109055
+        ],
+        [
+          "b_2",
+          0.02483507990837097
+        ],
+        [
+          "c_1 c_3",
+          0.024340011179447174
+        ]
+      ]
+    },
+    "deg3_big": {
+      "config": {
+        "poly_degree": 3,
+        "poly_interaction_only": false,
+        "poly_include_bias": false,
+        "n_estimators": 600,
+        "max_depth": 4,
+        "learning_rate": 0.04,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_alpha": 0.0,
+        "reg_lambda": 2.0,
+        "early_stopping_rounds": 40,
+        "seed": 0
+      },
+      "test_metrics": {
+        "n_train": 2187,
+        "n_val": 469,
+        "n_test": 469,
+        "test_accuracy": 0.8656716417910447,
+        "test_auc": 0.930512280058651,
+        "test_precision_pos": 0.7372262773722628,
+        "test_recall_pos": 0.7890625,
+        "best_iteration": 497,
+        "best_val_auc": 0.944487719941349,
+        "scale_pos_weight": 2.67563025210084,
+        "n_features_after_poly": 55
+      },
+      "feature_importances": [
+        [
+          "c_3^2",
+          0.0993134155869484
+        ],
+        [
+          "c_1^2",
+          0.08716427534818649
+        ],
+        [
+          "b_2^2",
+          0.07305006682872772
+        ],
+        [
+          "b_4^2",
+          0.03589059039950371
+        ],
+        [
+          "b_2^2 c_1",
+          0.027640746906399727
+        ],
+        [
+          "c_5^2",
+          0.024369170889258385
+        ],
+        [
+          "b_2 c_1^2",
+          0.024334445595741272
+        ],
+        [
+          "b_2 c_1 c_3",
+          0.021258199587464333
+        ],
+        [
+          "b_2 c_3 c_5",
+          0.020460914820432663
+        ],
+        [
+          "b_4 c_1 c_3",
+          0.01891237497329712
+        ],
+        [
+          "b_2",
+          0.018589379265904427
+        ],
+        [
+          "c_1 c_3 c_5",
+          0.01757073774933815
+        ],
+        [
+          "c_1 c_3",
+          0.016970312222838402
+        ],
+        [
+          "b_2 c_3^2",
+          0.01688794046640396
+        ],
+        [
+          "b_4^2 c_3",
+          0.01634134165942669
+        ]
+      ]
+    }
+  }
+}

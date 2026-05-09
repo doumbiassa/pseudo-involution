@@ -1,0 +1,54 @@
+{
+  "config": {
+    "N": 8,
+    "K": 500,
+    "grid_range": [
+      -3,
+      3
+    ],
+    "grid_size": 16807,
+    "seed": 0
+  },
+  "summaries": {
+    "uniform_random": {
+      "label": "uniform-random",
+      "K": 500,
+      "integer_g_hits": 77,
+      "hit_rate": 0.154,
+      "unique_sequences": 77,
+      "elapsed_seconds": 165.6
+    },
+    "deg2_small_1024": {
+      "label": "deg2_small_1024",
+      "K": 500,
+      "integer_g_hits": 148,
+      "hit_rate": 0.296,
+      "unique_sequences": 135,
+      "elapsed_seconds": 174.0
+    },
+    "deg3_small_1024": {
+      "label": "deg3_small_1024",
+      "K": 500,
+      "integer_g_hits": 158,
+      "hit_rate": 0.316,
+      "unique_sequences": 145,
+      "elapsed_seconds": 174.4
+    },
+    "deg2_big_3125": {
+      "label": "deg2_big_3125",
+      "K": 500,
+      "integer_g_hits": 108,
+      "hit_rate": 0.216,
+      "unique_sequences": 108,
+      "elapsed_seconds": 191.6
+    },
+    "deg3_big_3125": {
+      "label": "deg3_big_3125",
+      "K": 500,
+      "integer_g_hits": 128,
+      "hit_rate": 0.256,
+      "unique_sequences": 128,
+      "elapsed_seconds": 183.8
+    }
+  }
+}
