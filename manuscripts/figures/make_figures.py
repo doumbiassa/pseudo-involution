@@ -30,13 +30,14 @@ methods = [
     "AL-GBM",
     "VAE\nonly",
     "VAE →\nclassifier",
+    "Ensemble\n(5 GBMs)",
 ]
-hit_rates = [0.33, 0.54, 0.82, 0.81, 0.21, 0.34]
-unique = [66, 100, 142, 149, 46, 63]
-ks = [200, 200, 200, 200, 250, 200]
+hit_rates = [0.33, 0.54, 0.82, 0.81, 0.21, 0.34, 0.48]
+unique = [66, 100, 142, 149, 46, 63, 216]
+ks = [200, 200, 200, 200, 250, 200, 500]
 
 # colour by category
-colours = ["#888888", "#1f77b4", "#2ca02c", "#9467bd", "#d62728", "#ff7f0e"]
+colours = ["#888888", "#1f77b4", "#2ca02c", "#9467bd", "#d62728", "#ff7f0e", "#17becf"]
 
 fig, ax1 = plt.subplots(figsize=(8.5, 4.5))
 x = np.arange(len(methods))

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "N": 8,
+    "K": 500,
+    "grid_range": [
+      -3,
+      3
+    ],
+    "grid_size": 16807,
+    "seed": 0,
+    "members": [
+      "deg2_small_1024",
+      "deg3_small_1024",
+      "deg2_big_3125",
+      "deg3_big_3125",
+      "al_gbm"
+    ]
+  },
+  "summaries": {
+    "uniform_random": {
+      "label": "uniform-random",
+      "K": 500,
+      "integer_g_hits": 77,
+      "hit_rate": 0.154,
+      "unique_sequences": 77,
+      "elapsed_seconds": 157.6
+    },
+    "ensemble_mean": {
+      "label": "ensemble-mean-top-K",
+      "K": 500,
+      "integer_g_hits": 241,
+      "hit_rate": 0.482,
+      "unique_sequences": 216,
+      "elapsed_seconds": 168.7
+    }
+  }
+}
