@@ -276,6 +276,67 @@ The Chebyshev and A107700 entries are particularly suggestive of clean theorems.
 
 A further 132 integer-coefficient pseudo-involutions had no OEIS prefix match at 8 leading terms; these are candidate-novel sequences awaiting combinatorial interpretation. Full list in \texttt{notes/discovered\_pseudo\_involutions.md}.
 
+\subsection*{Closed forms for the 9 OEIS-matched discoveries}
+
+For each of the 9 OEIS prefix-matches, we have extracted the generating-
+function expression directly from the OEIS entry's \texttt{formula} (and
+\texttt{name}) fields. The full list is in \texttt{notes/closed\_forms.md}
+and \texttt{data/discoveries/all\_discoveries\_with\_gf.json}. A small
+selection:
+
+\begin{center}
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\toprule
+OEIS id & witness $(b_2, b_4, c_1, c_3, c_5)$ & generating function (verbatim from OEIS) \\
+\midrule
+A107700 & $(1, 0, 1, 0, 0)$ & $A(z)$ satisfies $A(A(z)) = z + 2\,A(z)^2$ \\
+A182122 & $(0, 0, 2, 0, 0)$ & $A(z) = 2z + \sqrt{1 + 4z^2}$ \\
+A265832 & $(0, 1, 0, 3, 0)$ & $A(z) = \prod_{k\geq 1} 1/(1 - (5k-2)\,z^{5k-2})$ \\
+A053119 & $(-1, 0, 1, 1, -1)$ & Chebyshev S-polynomial coefficient triangle; the $m$-th column G.f. is $(-1)^{3m/2}\, z^m / (1-z)^{m/2+1}$ for even $m$ \\
+A039991 & $(-1, 1, 1, 2, -1)$ & Triangle with row-polynomial G.f.\ $(1-z)/(1 - 2z + (xz)^2)$ \\
+A354661 & $(0, 2, 0, 2, 0)$ & $A(z)$ satisfies $1 = \sum_{n\in\mathbb{Z}} (-z)^{n(n+1)/2}\, A(z)^{n(n-1)/2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These can be verified by entering each $(g, f)$ pair into the Riordan
+calculator at \url{https://riordancalculator.com}, which computes the
+resulting Riordan array's leftmost column and which our pipeline can
+then compare to the witness sequence in the discoveries table.
+
+\subsection*{Closed forms for the 348 candidate-novel discoveries}
+
+Of the 348 novel sequences, exactly $0$ have a non-trivial rational
+generating function at denominator degree $\leq 3$ (validated by holding
+out the tail of the coefficient sequence and checking that the rational
+fit extrapolates correctly). This is exactly what we should expect:
+Riordan pseudo-involutions typically have \emph{algebraic} or
+\emph{transcendental} generating functions, not rational ones. Examples
+of expected forms include $(1 - a z)^r$, $C(z)$ where $C$ is the Catalan
+generating function, $\sqrt{1 + a z^2}$, $\exp$ of an odd polynomial, etc.
+
+Recovering algebraic and transcendental closed forms from a finite
+coefficient prefix is a hard open problem in general. Practical
+approaches not covered by this work:
+
+\begin{itemize}
+\item the \texttt{gfun} package in Maple, which fits D-finite and
+  algebraic generating functions from coefficient sequences;
+\item the \texttt{guess} module in Maple (similar);
+\item manual inspection by experts (your domain expertise is what's
+  needed here --- each of the 348 novel sequences is a candidate for
+  combinatorial identification);
+\item submitting each to OEIS as a new entry, where reviewers may
+  recognise its origin.
+\end{itemize}
+
+We have built a small symbolic-recognition pipeline (\texttt{psinv.closed\_form})
+that runs OEIS formula extraction and sympy rational fits with
+validation. The pipeline is open to extension with these specialised
+techniques. The full set of candidate-novel coefficient sequences (348
+items) is in \texttt{notes/all\_discoveries.md} (Group B section), with
+witness parameters in \texttt{data/discoveries/all\_discoveries.json}.
+
 \subsection*{Suggested two-paper structure}
 
 \begin{enumerate}

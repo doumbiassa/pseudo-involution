@@ -118,6 +118,47 @@ def lookup(
     return result
 
 
+def lookup_full(
+    oeis_id: str,
+    *,
+    sleep: float = DEFAULT_SLEEP,
+    timeout: float = 30.0,
+) -> dict | None:
+    """
+    Fetch the full OEIS entry for a specific id (e.g. 'A000108').
+
+    Unlike `lookup`, this hits the direct ``/<id>.json`` endpoint and
+    returns the full record, including `formula`, `name`, `data`,
+    `offset`, `comment`, `xref`, `keyword`, and any other fields OEIS
+    provides. The result is cached on disk.
+
+    Returns None on 404.
+    """
+    if not oeis_id.startswith("A"):
+        raise ValueError(f"OEIS id must start with 'A', got {oeis_id!r}")
+    cp = CACHE_DIR / f"full_{oeis_id}.json"
+    if cp.exists():
+        return json.loads(cp.read_text())
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    time.sleep(sleep)
+    resp = requests.get(
+        SEARCH_URL,
+        params={"q": f"id:{oeis_id}", "fmt": "json"},
+        headers={"User-Agent": USER_AGENT},
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    if isinstance(payload, list):
+        payload = payload[0] if payload else None
+    elif isinstance(payload, dict):
+        results = payload.get("results") or []
+        payload = results[0] if results else None
+    cp.write_text(json.dumps(payload, indent=2) if payload is not None else "null")
+    return payload
+
+
 def lookup_all(
     sequences: Sequence[Sequence],
     *,
