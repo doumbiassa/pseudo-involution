@@ -1,100 +1,124 @@
-# pseudo-involutions-ml
+# pseudo-involution-discovery
 
-Machine-learning-driven discovery of pseudo-involutions in the Riordan group, with along-the-way corrections and extensions to Davenport, Dixon, Doumbia (2026), *Constructing Pseudo-Involutions in the Riordan Group: Theory, Examples, and Computational Discovery*.
+Machine-learning-driven discovery of integer-coefficient Riordan
+pseudo-involutions, with along-the-way corrections and extensions to
+Davenport, Dixon, Doumbia (2026), *Constructing Pseudo-Involutions
+in the Riordan Group: Theory, Examples, and Computational Discovery*.
 
-## What this project does
+## Headline finding
 
-Riordan arrays are infinite triangular matrices defined by two power series `g` and `f`. A *pseudo-involution* is a special pair `(g, f)` satisfying
+For every finite subset $S \subset \{1, 3, 5, 7, 9, \ldots\}$ of
+positive odd integers, the Riordan array $(g_S(z),\ z)$ with
 
-- `Φ(Φ(z)) = z`, where `Φ(z) = f(-z)`, and
-- `g(z) · g(-f(z)) = 1`.
+$$g_S(z) = P_S(z) + \sqrt{1 + P_S(z)^2},
+  \qquad P_S(z) = 2 \sum_{k \in S} z^k$$
 
-For each pseudo-involutory `f`, an *infinite-dimensional* family of `g`'s share that `f` (one free parameter per odd index — see Math Finding #2 below). This project samples that joint search space, verifies each candidate symbolically, and validates discoveries against the OEIS.
+is a pseudo-involution (two-line proof; see
+[docs/closed_form_search.md](docs/closed_form_search.md)).
 
-## Math findings (along-the-way corrections to the source paper)
+The ML pipeline found seven members of this family bijectively
+matching the seven nonempty subsets of $\{1, 3, 5\}$. Five are new
+to OEIS; the other two reinterpret OEIS sequences A028928 (theta
+series for Gram matrix $[3,1;1,5]$) and A182122 as parametric
+specialisations of the new Riordan family.
 
-Two errors in the Davenport–Dixon–Doumbia (2026) paper were uncovered while building the search infrastructure. Both are independently verified by symbolic and numerical methods in `notebooks/verify_paper_eq10.py` and `notebooks/verify_prop_4_3.py`.
+A complete characterisation experiment (exp_026 + exp_027) confirms
+the family is unique to the strict $f = z$ corner with binary
+$c$-parameters: **all 113 other discoveries** (with $b_2 \neq 0$ or
+$b_4 \neq 0$ or non-binary $c$) admit zero low-degree algebraic
+closed forms — exp_026 ruled out 0/29 weak cases at search budget
+up to $(G_{\deg}, z_{\deg}) = (4, 7)$, exp_027 ruled out 0/84 strong
+cases at $(3, 3)$. Both positive and negative results combine into a
+single characterisation theorem.
 
-**Finding #1 — Equation (10) sign + coefficient error.** The paper states `b_5 = -3 b_2 b_4 - b_2^4`. The correct formula is
+## Where to start
+
+**See [`docs/INDEX.md`](docs/INDEX.md) for a guided tour of the writeups.** Quick
+links by audience:
+
+| If you are a … | Start here |
+|---|---|
+| Mathematician (non-coder) | [docs/five_new_sequences_explained.md](docs/five_new_sequences_explained.md) — basic-algebra walkthrough of the five new sequences |
+| Riordan researcher | [docs/closed_form_search.md](docs/closed_form_search.md) — theorem statement, proof, predictions for new family members |
+| Davenport (PR review) | [https://github.com/drdixon24/Riordan_arrays/pull/1](https://github.com/drdixon24/Riordan_arrays/pull/1) |
+| User of the Streamlit app | [streamlit_app/README.md](streamlit_app/README.md) — `streamlit run streamlit_app/app.py` |
+| Developer / reproducer | "Quick start" section below |
+
+## Math findings carried over from the original paper
+
+Two errors in the Davenport–Dixon–Doumbia (2026) paper were uncovered
+while building the search infrastructure. Both are independently
+verified by symbolic methods in `notebooks/verify_paper_eq10.py` and
+`notebooks/verify_prop_4_3.py`.
+
+**Equation (10) sign + coefficient error.** Paper states
+$b_5 = -3 b_2 b_4 - b_2^4$. Correct: $b_5 = 2 b_2^4 - 3 b_2 b_4$.
+The same method yields the new identity
+$b_7 = -13 b_2^6 + 18 b_2^3 b_4 - 4 b_2 b_6 - 2 b_4^2$.
+
+**Proposition 4.3 overclaims uniqueness.** The $[z^n]$ equation has
+coefficient on $c_n$ equal to $1 + (-1)^n$ — vanishing for odd $n$.
+So pseudo-involutions sharing a fixed $f$ form an
+*infinite-dimensional* family, with one free parameter per odd $n$.
+
+## Project layout
 
 ```
-b_5 = 2 b_2^4 - 3 b_2 b_4
+.
+├── README.md                          # this file
+├── docs/                              # human-readable writeups
+│   ├── five_new_sequences_explained.md  # basic-algebra-level
+│   ├── closed_form_search.md            # full theorem + characterisation
+│   ├── auto_theorems_phase1.md          # 25 parametric families
+│   └── (more index entries below)
+├── psinv/                             # python package
+│   ├── oracle/                          # symbolic verification
+│   ├── representation/                  # Theorem 4.1 recursion (Eq.10 fix)
+│   ├── search/                          # OEIS lookup + grid sweep
+│   ├── closed_form/                     # algebraic-equation search + ML loop
+│   ├── theorems/                        # parametric-family theorem builder
+│   ├── model/                           # GBM-based filter + ensemble
+│   └── analysis/                        # reports
+├── streamlit_app/                     # browser UI for non-coders
+├── experiments/                       # reproducible drivers
+│   ├── exp_001..exp_021                 # earlier phases (grid + OEIS)
+│   ├── exp_023_theorem_phase1/          # parametric-family builder
+│   ├── exp_024_theorem_phase2/          # closed-form on families
+│   ├── exp_025_closed_form_search/      # the f=z hits
+│   └── exp_026_f_neq_z_search/          # negative result on f!=z
+├── tests/                             # pytest (46+ tests, all green)
+├── data/discoveries/                  # JSON outputs (gitignored)
+├── manuscripts/                       # LaTeX paper drafts
+└── notebooks/                         # paper-correction notebooks
 ```
 
-With `b_2 = b_4 = 1` (Example 5.6's input) the paper claims `b_5 = -4`; that value leaves `[z^5] Φ(Φ(z)) = 6 ≠ 0`. The correct value `b_5 = -1` makes `Φ(Φ(z)) = z` exactly through order 15.
+## Quick start
 
-A new analogous formula at the next order, derived by the same method:
-```
-b_7 = -13 b_2^6 + 18 b_2^3 b_4 - 4 b_2 b_6 - 2 b_4^2
-```
-
-**Finding #2 — Proposition 4.3 overclaims uniqueness.** The proposition states the `[z^n]` equation has `c_n` with leading coefficient 2 for every `n`. In fact, by direct expansion, the coefficient on `c_n` at degree `n` is exactly `1 + (-1)^n`:
-
-```
-n even:  coefficient = 2     (c_n uniquely determined)
-n odd:   coefficient = 0     (c_n is FREE; the equation becomes a constraint)
-```
-
-For pseudo-involutory `f` the odd-`n` consistency constraint is automatically satisfied. So pseudo-involutions sharing a fixed `f` form an *infinite-dimensional* family, with one free parameter per odd `n`. Proposition 5.2 in the same paper, `((1−az)^r, z/(1−az))`, is one one-parameter slice of that larger family. The codebase exhibits five distinct pseudo-involutions all sharing `f = z/(1−z)`, three of which are not in the `(1−z)^r` family.
-
-## Project structure
-
-```
-psinv/
-  oracle/          symbolic verification (Theorem 3.2)
-  representation/  free-parameter recursion (Theorem 4.1, with Eq.10 fix)
-                   g-recovery via h-parameterisation and c-parameterisation
-  search/          grid sweep + OEIS lookup (with prefix-match filter)
-  model/           (Phase 2 — learned proposers)
-  analysis/        (reports)
-data/
-  known_families.json     benchmark of known pseudo-involutions
-  oeis_cache/             cached OEIS responses
-  discoveries/            verified candidate pairs
-notebooks/
-  verify_paper_eq10.py    four-method verification of Finding #1
-  verify_prop_4_3.py      four-method verification of Finding #2
-experiments/
-  exp_001_baseline_grid/      h-parameterised grid (small)
-  exp_002_oeis_lookup/        OEIS validation of exp_001 (substring matches)
-  exp_003_c_param_grid/       c-parameterised grid (wider)
-  exp_004_oeis_validation_v2/ OEIS prefix-match validation of exp_003
-tests/                      33 pytest tests, all passing
-```
-
-## Phases
-
-| Phase | What                                                            | Status      |
-|-------|-----------------------------------------------------------------|-------------|
-| 0     | Symbolic oracle + benchmark + corrected Theorem 4.1 recursion   | done        |
-| 1     | g-recovery (h and c modes); end-to-end pipeline; baseline grid  | done        |
-| 1.5   | OEIS validation infrastructure with prefix-match filter         | done        |
-| 1.6   | Wider grid using c-parameterisation                              | done        |
-| 1.7   | OEIS validation of wider grid; identify novel sequences          | done        |
-| 2     | Learned proposer (VAE / transformer)                             | not started |
-| 3     | Closed discovery loop (propose → verify → score → retrain)       | not started |
-| 4     | Writeup (math findings + ML methodology)                         | drafting    |
-
-## Reproducing the results
+### Browser UI
 
 ```bash
-# Set up
-/opt/anaconda3/bin/python3.13 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[ui]"
+streamlit run streamlit_app/app.py    # http://localhost:8501
+```
 
-# Verify the math findings
+Five pages: Home, Discoveries, Families, Verifier (paste a candidate
+$(g, f)$ and get instant oracle verification), LaTeX export, Closed-form
+search.
+
+### Run the full discovery pipeline
+
+```bash
+pip install -e ".[ml,ui,dev]"
+pytest                                 # 46 tests
+python experiments/exp_023_theorem_phase1/run.py     # ~8 min
+python experiments/exp_025_closed_form_search/run.py # ~27 min
+```
+
+### Verify the paper corrections
+
+```bash
 python notebooks/verify_paper_eq10.py
 python notebooks/verify_prop_4_3.py
-
-# Run the test suite (33 tests)
-pytest -v
-
-# Re-run the experiments (each ~10-20 min)
-python experiments/exp_001_baseline_grid/run.py
-python experiments/exp_002_oeis_lookup/run.py
-python experiments/exp_003_c_param_grid/run.py
-python experiments/exp_004_oeis_validation_v2/run.py
 ```
 
 ## Source papers
