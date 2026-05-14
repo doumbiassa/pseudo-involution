@@ -1,3 +1,15 @@
+---
+title: Pseudo-Involution Discovery
+emoji: ∮
+colorFrom: blue
+colorTo: indigo
+sdk: streamlit
+sdk_version: 1.45.1
+app_file: streamlit_app/app.py
+pinned: false
+short_description: Riordan pseudo-involution discovery + closed-form search
+---
+
 # pseudo-involution-discovery
 
 Machine-learning-driven discovery of integer-coefficient Riordan
