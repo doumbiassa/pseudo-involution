@@ -49,10 +49,23 @@ ordered from most accessible to most technical.
   instructions, project layout, test-suite invocation, link to the
   Davenport PR.
 - **[../streamlit_app/README.md](../streamlit_app/README.md)** —
-  how to run the browser UI locally and how to deploy it for sharing.
+  how to run the browser UI locally **and how to deploy it to
+  Streamlit Cloud at a public URL**.
 - **[../experiments/](../experiments/)** — every experiment driver
   ships with a `run.py` plus a `run.log` of the most recent
   invocation. To reproduce a result, run the corresponding `run.py`.
+- **[auto_research.md](auto_research.md)** — how to start the
+  autonomous research runner, how the adaptive sampler works, and
+  how the Streamlit "Auto Research" page tails its log.
+
+## For the new mathematical findings (this session)
+
+- **[long_columns_and_nonneg_analysis.md](long_columns_and_nonneg_analysis.md)** —
+  100-term leftmost columns for every nonempty subset $S \subset
+  \{1, 3, 5, 7, 9, 11, 13\}$, plus the proved theorem that **no
+  dense subset gives an all-non-negative column** — the
+  sign-alternation of $\sqrt{1 + u}$'s binomial expansion makes
+  this unavoidable.
 
 ## For paper-writing
 

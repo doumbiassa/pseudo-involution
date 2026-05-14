@@ -40,8 +40,10 @@ links by audience:
 |---|---|
 | Mathematician (non-coder) | [docs/five_new_sequences_explained.md](docs/five_new_sequences_explained.md) — basic-algebra walkthrough of the five new sequences |
 | Riordan researcher | [docs/closed_form_search.md](docs/closed_form_search.md) — theorem statement, proof, predictions for new family members |
+| Looking for the 100-term data | [docs/long_columns_and_nonneg_analysis.md](docs/long_columns_and_nonneg_analysis.md) — all 127 subsets of $\{1,3,5,7,9,11,13\}$, 101 terms each, plus the non-negativity theorem |
+| Want to start the auto-researcher | [docs/auto_research.md](docs/auto_research.md) — `python -m psinv.auto.runner --hours 4` |
 | Davenport (PR review) | [https://github.com/drdixon24/Riordan_arrays/pull/1](https://github.com/drdixon24/Riordan_arrays/pull/1) |
-| User of the Streamlit app | [streamlit_app/README.md](streamlit_app/README.md) — `streamlit run streamlit_app/app.py` |
+| User of the Streamlit app | [streamlit_app/README.md](streamlit_app/README.md) — `streamlit run streamlit_app/app.py` or deploy to Streamlit Cloud |
 | Developer / reproducer | "Quick start" section below |
 
 ## Math findings carried over from the original paper

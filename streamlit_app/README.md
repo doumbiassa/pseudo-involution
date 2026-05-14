@@ -31,9 +31,42 @@ A browser tab opens at `http://localhost:8501`.
 
 ## Sharing
 
-For local sharing on a LAN, run with `--server.address 0.0.0.0` and
-collaborators can hit `http://your-machine.local:8501`.
+### Local LAN sharing
 
-For public hosting, Streamlit Community Cloud (free tier) accepts a
-GitHub repo URL and serves the app at a stable URL with no Docker
-or container setup required.
+```bash
+streamlit run streamlit_app/app.py --server.address 0.0.0.0
+```
+
+Collaborators on the same network can then hit
+`http://your-machine.local:8501`.
+
+### Public hosting on Streamlit Community Cloud (free tier)
+
+The repo already ships with the deployment config:
+
+- [`requirements.txt`](../requirements.txt) — pip dependencies + the
+  local `psinv` package (via `-e .`).
+- [`.streamlit/config.toml`](../.streamlit/config.toml) — UI theme and
+  server-size knobs.
+- [`.streamlit/secrets.toml.example`](../.streamlit/secrets.toml.example) —
+  template (no secrets currently required).
+
+**To deploy**:
+
+1. Go to [share.streamlit.io](https://share.streamlit.io/) and sign
+   in with your GitHub account.
+2. Click "New app" and select this repository
+   (`drdixon24/pseudo-involution-discovery`).
+3. **App file path**: `streamlit_app/app.py`
+4. **Branch**: `main`
+5. Click "Deploy". Streamlit Cloud builds the environment from
+   `requirements.txt` (~3–5 minutes the first time) and serves the
+   app at a URL like
+   `https://drdixon24-pseudo-involution-discovery.streamlit.app`.
+6. Whenever you push a commit to `main`, the app auto-redeploys.
+
+**Note on private repos.** The free Streamlit Community Cloud tier
+supports public repos. Private-repo deployment requires Streamlit Pro
+or making the repo public. For research distribution that's fine; if
+you need to keep it private, the LAN sharing path above is the
+no-cost alternative.
