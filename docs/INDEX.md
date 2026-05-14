@@ -3,6 +3,11 @@
 A guided tour of the curated documentation in this repository,
 ordered from most accessible to most technical.
 
+**If you are Davenport — start with
+[for_davenport.md](for_davenport.md), a one-document layout of
+every novel contribution this project produced, organised for
+paper review.**
+
 ## For a mathematician who does not code
 
 - **[Five new number sequences from this project — explained from
