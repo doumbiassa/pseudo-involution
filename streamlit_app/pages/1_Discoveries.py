@@ -12,7 +12,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # for `_data`
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))    # for `psinv`
 
 from _data import discovery_signature, load_discoveries, oeis_search_url, oeis_url
 

@@ -15,7 +15,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # for `_data`
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))    # for `psinv`
 
 LOG_PATH = (Path(__file__).resolve().parents[2]
             / "data" / "discoveries" / "auto_research_log.jsonl")

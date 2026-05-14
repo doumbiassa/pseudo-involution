@@ -13,7 +13,8 @@ from pathlib import Path
 import streamlit as st
 import sympy as sp
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # for `_data`
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))    # for `psinv`
 
 from psinv.representation.b_sequence import check_b_sequence
 

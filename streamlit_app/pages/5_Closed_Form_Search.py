@@ -17,7 +17,8 @@ from pathlib import Path
 import streamlit as st
 import sympy as sp
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # for `_data`
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))    # for `psinv`
 
 from _data import load_discoveries, load_phase1, reconstruct_family, specialise_family
 from psinv.closed_form.algebraic_search import search_closed_form

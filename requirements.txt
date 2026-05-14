@@ -3,6 +3,6 @@ numpy>=1.24
 requests>=2.31
 streamlit>=1.30
 pandas>=2.0
-# Install the local psinv package so the Streamlit pages can import from it.
-# `pip install -e .` reads pyproject.toml from the repo root.
--e .
+# Note: the Streamlit pages locate the local `psinv` package via
+# sys.path manipulation at the top of each page (streamlit_app/app.py
+# and streamlit_app/pages/*.py). No editable install needed.
