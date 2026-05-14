@@ -67,6 +67,16 @@ ordered from most accessible to most technical.
   sign-alternation of $\sqrt{1 + u}$'s binomial expansion makes
   this unavoidable.
 
+- **[b_sequence_integer_locus.md](b_sequence_integer_locus.md)** —
+  Empirical characterisation of *which* $(b_2, b_4, c_1, c_3, c_5)$
+  tuples produce all-integer pseudo-involutions. Two clean findings:
+  every integer $(b_2, b_4)$ produces an integer $\Phi$ (Finding 1);
+  every "all-even" tuple in $\{-2, 0, 2\}^5$ (extended to $\pm 4$
+  in a spot-check) produces an integer-coefficient pseudo-involution
+  (Finding 2). The latter extends the headline infinite-family
+  theorem from one corner $(b_2 = b_4 = 0)$ to 9 + corners — every
+  even-$(b_2, b_4)$.
+
 ## For paper-writing
 
 - **[../manuscripts/handoff_for_davenport.tex](../manuscripts/handoff_for_davenport.tex)** —
