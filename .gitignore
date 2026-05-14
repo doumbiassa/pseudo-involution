@@ -29,3 +29,7 @@ data/oeis_cache/*.json
 !data/oeis_cache/.gitkeep
 # data/discoveries/ — the published artifacts (tracked)
 # experiments/ — run scripts + small results.json (tracked)
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/

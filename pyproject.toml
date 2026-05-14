@@ -22,6 +22,10 @@ ml = [
     "xgboost>=2.0",
     "matplotlib>=3.8",
 ]
+ui = [
+    "streamlit>=1.30",
+    "pandas>=2.0",
+]
 
 [tool.setuptools.packages.find]
 include = ["psinv*"]
