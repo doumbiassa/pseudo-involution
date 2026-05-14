@@ -53,7 +53,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_JSON = ROOT / "data" / "discoveries" / "b_sequence_integer_locus.json"
 OUT_MD = ROOT / "docs" / "b_sequence_integer_locus.md"
 
-N = 20
+N = 31                         # produces 32-element columns (indices 0..31)
 B_RANGE = range(-3, 4)         # {-3, ..., 3}
 C_RANGE = range(-3, 4)         # {-3, ..., 3}
 
