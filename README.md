@@ -1,6 +1,6 @@
 ---
 title: Pseudo-Involution Discovery
-emoji: ∮
+emoji: 🧮
 colorFrom: blue
 colorTo: indigo
 sdk: streamlit
