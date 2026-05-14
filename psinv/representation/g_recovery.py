@@ -191,16 +191,23 @@ def g_from_f_via_c(
 
     c_concrete = dict(odd_subs)
     for n in range(2, N + 1, 2):
-        eq = sp.expand(diff.coeff(z, n).subs(c_concrete))
-        sol = sp.solve(eq, c_syms[n - 1])
-        if not sol:
-            raise RuntimeError(f"g_from_f_via_c: no solution at n = {n}")
-        c_concrete[c_syms[n - 1]] = sp.simplify(sol[0])
+        # diff[z^n] is linear in c_n (the unknown for this step), so
+        # extract the linear coefficient directly. This avoids the
+        # general-purpose sp.solve and sp.simplify which are 10-100x
+        # slower than direct algebra when the coefficients are symbolic.
+        cn = c_syms[n - 1]
+        coeff_zn = sp.expand(diff.coeff(z, n).subs(c_concrete))
+        beta = coeff_zn.coeff(cn, 1)
+        alpha = coeff_zn.coeff(cn, 0)
+        if beta == 0:
+            raise RuntimeError(f"g_from_f_via_c: no solution at n = {n} "
+                               f"(coefficient of c_n vanished)")
+        c_concrete[cn] = sp.cancel(-alpha / beta)
 
     if verify_consistency:
         for n in range(1, N + 1, 2):
-            residual = sp.simplify(diff.coeff(z, n).subs(c_concrete))
-            if residual != 0:
+            residual = sp.expand(diff.coeff(z, n).subs(c_concrete))
+            if sp.cancel(residual) != 0:
                 raise RuntimeError(
                     f"g_from_f_via_c: odd-n consistency at n = {n} failed "
                     f"(residual = {residual}); f may not be pseudo-involutory."

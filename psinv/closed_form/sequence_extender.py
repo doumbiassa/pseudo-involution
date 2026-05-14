@@ -41,11 +41,13 @@ def extend_leftmost_column(
         params.get("c_5", 0),
     )
 
-    # Graduated extension: try requested N first, fall back to smaller
-    # truncations if the symbolic recursion blows up in time. This
-    # rescues the b_2 != 0 cases where the recursion grows fastest.
+    # Graduated extension: try requested N first, fall back through a
+    # ladder of smaller truncations. The symbolic recursion's cost
+    # roughly quadruples per +2 in N for b_2 != 0 cases, so each step
+    # down rescues a significant chunk of the search space at the cost
+    # of fewer equations for the downstream algebraic-relation fitter.
     fallback_ladder = [N]
-    for smaller in (N - 2, N - 4, max(10, N - 6)):
+    for smaller in (N - 2, N - 4, N - 6, N - 8, 12, 10):
         if smaller >= 10 and smaller not in fallback_ladder:
             fallback_ladder.append(smaller)
 

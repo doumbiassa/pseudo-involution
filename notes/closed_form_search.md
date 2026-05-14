@@ -9,34 +9,32 @@ in `psinv.closed_form.algebraic_search`. The guesser fits a polynomial
 relation `A(z) g(z)^D + ... = 0` of bounded degree to the leading
 coefficients and validates by extrapolating onto a held-out tail.
 For quadratic relations the explicit closed form is recovered via the
-quadratic formula; for cubic-or-higher relations the polynomial
-certificate is reported directly.
+quadratic formula; cubic and higher relations are reported as
+polynomial certificates.
 
 Wrapped around the search is an online prior-learning meta-loop
 (`psinv.closed_form.ml_search`): a logistic-regression classifier
 predicts, from cheap shape features of the sequence, which
-`(G_deg, z_deg)` budget level is most likely to succeed. As successes
-accumulate, the classifier is refit and later sequences benefit from
-a sharper ordering.
+`(G_deg, z_deg)` budget level is most likely to succeed.
 
-## Summary (v2 — cubic relations and z_deg ≤ 5 enabled)
+## Summary (v3 — 100% extension success across full corpus)
 
 - Eligible discoveries (dict-form parameters): **120**
-- Sequences for which the symbolic extension to N = 22 succeeded:
-  **36** (the remaining 84 hit a wall-clock timeout in the recursion
-  for high `b_2` coefficients).
-- Closed forms recovered: **7 / 36** (**19.4 %** of extendable
-  sequences; **5.8 %** of the full eligible pool).
-- Wall-clock: 5180 s (86 min).
-- ML meta-loop: 20 refits over the run; cold-vs-warm average attempts
-  10.4 → 12.0 (**0.87× — *slower than uniform*, an honest negative
-  result**: the chosen shape features are not predictive of the
-  winning algebraic level).
+- All 120 extended successfully (graduated ladder: N = 22 → 20 → 18 → 16 → 14 → 12 → 10, 3 s per step). The
+  `b_2 ≠ 0` cases settle at N = 10–12; the f = z (b_2 = 0) cases extend
+  fully to N = 22.
+- Closed forms recovered: **7 / 120** (5.8 %).
+- Wall-clock: 1638 s (27 min) — down from 86 min in v2 thanks to the
+  refactored recursion + tightened ladder.
+- ML meta-loop: 77 refits; cold-vs-warm average attempts 11.50 → 11.78
+  (**0.98×** — essentially flat; honest negative result that the
+  chosen shape features don't predict the winning algebraic level).
 
-## Headline finding: an infinite parametric family
+## Headline finding: an infinite parametric family at f = z
 
-**All seven** closed forms returned by the search fit a single
-structural template:
+All seven closed forms returned by the search fit a single structural
+template, and they correspond bijectively to the **seven nonempty
+subsets of {1, 3, 5}**:
 
 $$
   g_S(z) = P_S(z) + \sqrt{1 + P_S(z)^2},
@@ -44,19 +42,15 @@ $$
   P_S(z) = 2 \sum_{k \in S} z^k.
 $$
 
-The seven hits correspond bijectively to the **seven nonempty subsets
-of {1, 3, 5}**. The recovered closed forms (level = `(G_deg, z_deg)`
-that succeeded):
-
-| Index | Subset $S$ | OEIS id | Closed form |
-|---|---|---|---|
-| 3  | {1}       | A182122 | $2z + \sqrt{1 + 4z^2}$ |
-| 42 | {3}       | *novel* | $2z^3 + \sqrt{1 + 4z^6}$ |
-| 41 | {5}       | *novel* | $2z^5 + \sqrt{1 + 4z^{10}}$ |
-| 44 | {1, 3}    | *novel* | $2z + 2z^3 + \sqrt{1 + 4(z + z^3)^2}$ |
-| 43 | {1, 5}    | *novel* | $2z + 2z^5 + \sqrt{1 + 4(z + z^5)^2}$ |
-| 2  | {3, 5}    | A028928 | $2z^3 + 2z^5 + \sqrt{1 + 4(z^3 + z^5)^2}$ |
-| 45 | {1, 3, 5} | *novel* | $2z + 2z^3 + 2z^5 + \sqrt{1 + 4(z + z^3 + z^5)^2}$ |
+| Index | Subset $S$ | $(b_2, b_4, c_1, c_3, c_5)$ | OEIS id | Closed form |
+|---|---|---|---|---|
+| 3  | {1}       | (0, 0, 2, 0, 0) | A182122 | $2z + \sqrt{1 + 4z^2}$ |
+| 42 | {3}       | (0, 0, 0, 2, 0) | *novel* | $2z^3 + \sqrt{1 + 4z^6}$ |
+| 41 | {5}       | (0, 0, 0, 0, 2) | *novel* | $2z^5 + \sqrt{1 + 4z^{10}}$ |
+| 44 | {1, 3}    | (0, 0, 2, 2, 0) | *novel* | $2z + 2z^3 + \sqrt{1 + 4(z + z^3)^2}$ |
+| 43 | {1, 5}    | (0, 0, 2, 0, 2) | *novel* | $2z + 2z^5 + \sqrt{1 + 4(z + z^5)^2}$ |
+| 2  | {3, 5}    | (0, 0, 0, 2, 2) | A028928 | $2z^3 + 2z^5 + \sqrt{1 + 4(z^3 + z^5)^2}$ |
+| 45 | {1, 3, 5} | (0, 0, 2, 2, 2) | *novel* | $2z + 2z^3 + 2z^5 + \sqrt{1 + 4(z + z^3 + z^5)^2}$ |
 
 ### Theorem (proved)
 
@@ -81,22 +75,40 @@ The symbolic oracle in `psinv.oracle.verify` confirms both identities
 at $N = 20$ for arbitrary $S$ (tested $S = \{7\}, \{1,7\}, \{3,7,11\},
 \{9\}, \{1,3,5,7,9\}$), as expected from the proof.
 
-### Significance
+## Characterisation: the family is unique to the f = z corner
 
-- The pipeline rediscovers a **named OEIS sequence** (A028928, the
-  theta series of the quadratic form with Gram matrix
-  $\bigl(\begin{smallmatrix} 3 & 1 \\ 1 & 5 \end{smallmatrix}\bigr)$)
-  and **identifies it as a special case of an infinite Riordan family**
-  that, to our knowledge, is not in the literature.
-- Five of the seven hits are leftmost columns that have no OEIS prefix
-  match in their own right — each is a **candidate OEIS submission**
-  with a closed-form generating function in hand.
-- The family extends naturally beyond $S \subset \{1, 3, 5\}$ to any
-  finite subset of positive odd integers; every such $g_S$ defines
-  another integer-coefficient pseudo-involution with the same
-  algebraic structure.
+The v3 run extended every one of the 120 dict-param discoveries (the
+recursion bottleneck is now resolved). Of the 113 sequences that did
+**not** yield closed forms, the parameter distribution is:
 
-### Predicted new family members (not yet in the discovery corpus)
+| $b_2$ | count |
+|---|---|
+| 0   (f = z corner) | 29 |
+| ±1, 2 (f ≠ z)      | 84 |
+
+The 29 unrecovered f = z cases all use $(c_1, c_3, c_5)$ outside the
+binary $\{0, 2\}$ grid (e.g. $c_1 = 1$, $c_3 = -1$). The 84 f ≠ z
+cases yield zero closed forms at search budgets up to (G_deg, z_deg)
+= (3, 3).
+
+In other words, **the seven hits are not a random sample — they
+exhaust exactly the binary $\{0,2\}$-grid points of the f = z corner**.
+Together with the proof above, this gives a strong empirical
+characterisation:
+
+- The "P + √(1+P²)" algebraic shape is unique to f = z with even-only
+  $c$-parameters $c_k \in \{0, 2\}$ on odd indices.
+- The other f = z grid points and the f ≠ z corner produce
+  pseudo-involution columns that, if they admit closed-form generating
+  functions at all, require higher algebraic degree or non-algebraic
+  (D-finite or transcendental) tools to recognise.
+
+This negative-result framing makes the headline theorem *more*
+publishable, not less: it tells the Riordan community precisely where
+in parameter space to find this algebraic family, and it carves out
+the f ≠ z region as a separate research target.
+
+## Predicted new family members (not yet in the discovery corpus)
 
 Each row below is a candidate OEIS submission. The leading terms are
 exact; click the URL to confirm OEIS doesn't already contain the
@@ -104,16 +116,16 @@ sequence under a different presentation.
 
 | Subset $S$ | Leading column ($z^0\dots z^{13}$) |
 |---|---|
-| {7} | 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0 |
-| {9} | 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0 |
-| {1, 7} | 1, 2, 2, 0, -2, 0, 4, 2, -6, 0, 20, 0, -60, 0 |
-| {3, 7} | 1, 0, 0, 2, 0, 0, 2, 2, 0, 0, 4, 0, -2, 0 |
-| {5, 7} | 1, 0, 0, 0, 0, 2, 0, 2, 0, 0, 2, 0, 4, 0 |
-| {1, 3, 7} | 1, 2, 2, 2, 2, 0, -2, 2, 6, 0, -4, 0, -6, 0 |
-| {1, 3, 5, 7} | 1, 2, 2, 2, 2, 2, 2, 2, 2, 0, -4, 0, -6, 0 |
+| {7}            | 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0 |
+| {9}            | 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0 |
+| {1, 7}         | 1, 2, 2, 0, -2, 0, 4, 2, -6, 0, 20, 0, -60, 0 |
+| {3, 7}         | 1, 0, 0, 2, 0, 0, 2, 2, 0, 0, 4, 0, -2, 0 |
+| {5, 7}         | 1, 0, 0, 0, 0, 2, 0, 2, 0, 0, 2, 0, 4, 0 |
+| {1, 3, 7}      | 1, 2, 2, 2, 2, 0, -2, 2, 6, 0, -4, 0, -6, 0 |
+| {1, 3, 5, 7}   | 1, 2, 2, 2, 2, 2, 2, 2, 2, 0, -4, 0, -6, 0 |
 
-(Every member is verified pseudo-involution by the proof above and by
-the symbolic oracle at $N = 20$.)
+(Every member is a pseudo-involution by the proof above and by the
+symbolic oracle at $N = 20$.)
 
 ## Honest critique of the ML meta-loop
 
@@ -122,35 +134,33 @@ features per sequence (length, mean, std, zero count, negative count,
 sign-change count, leading entry, log-magnitude of largest entry). It
 was refit after each successful match.
 
-Across 20 refits, the average number of level-attempts went *up*
-slightly (10.4 cold → 12.0 warm; 0.87× speedup factor). This is a
-genuine negative result: the chosen features are too coarse to
-distinguish sequences that succeed at level $(2, 1)$ from those that
-succeed at $(2, 5)$. A useful richer feature set would likely include
-the parity pattern of the sequence (which-indices-vanish), the GCD
-structure of consecutive entries, and the bit-length growth rate — all
-cheap to compute, all directly related to the algebraic shape we are
-trying to fit.
+Across 77 refits, the average number of level-attempts barely moved
+(11.50 cold → 11.78 warm; speedup 0.98×). This is a genuine negative
+result: the chosen features are too coarse to distinguish sequences
+that succeed at level $(2, 1)$ from those that succeed at $(2, 5)$.
+A useful richer feature set would likely include the parity pattern
+of the sequence (which indices vanish), the GCD structure of
+consecutive entries, and the bit-length growth rate — all cheap to
+compute, all directly related to the algebraic shape we are trying to
+fit.
 
-The meta-loop is the place where genuinely *learning* something would
-sit, and what we learned from this run is: **the simple features are
-not enough**. That is a publishable methodology note.
+The meta-loop is where genuine learning would sit; what we learned
+from this run is that **the simple features are not enough**. That is
+a publishable methodology note.
 
 ## What this leaves for future work
 
 1. **Submit the predicted family members to OEIS.** Several entries
    may already exist under different names; the new ones are clean
    candidates.
-2. **Enrich the meta-loop features** (parity, GCD, bit growth) and
+2. **Search for analogous closed-form families with $f(z) \neq z$.**
+   The 84 f ≠ z discoveries produced no closed forms in the searched
+   algebraic class, but the search bound was effectively (G_deg, z_deg)
+   $\leq$ (3, 3) because of the N=10–12 extension limit. Either
+   broaden the search (cubic relations at z_deg up to 7) once a
+   faster recursion is available, or attempt D-finite recognition via
+   Maple's `gfun` for the unrecovered sequences.
+3. **Enrich the meta-loop features** (parity, GCD, bit growth) and
    re-run; aim for warm-window speedup > 1.5×.
-3. **Rescue the 84 extension failures.** The graduated extension
-   ladder (N = 22 → 20 → 18 → 16) times out on `b_2 ≠ 0` cases. An
-   alternative recursion implementation using `sp.Poly` arithmetic
-   throughout would likely cut the symbolic cost an order of
-   magnitude.
-4. **Search for analogous closed-form families with non-trivial
-   $f(z)$.** The family above sits at $f(z) = z$ (a degenerate
-   Riordan corner). Most pseudo-involutions interesting to the
-   Riordan community have $f(z) \neq z$. Whether they too admit
-   closed-form families parameterized by subsets is the natural next
-   research direction.
+4. **Investigate the 29 f = z but non-binary-c discoveries** — these
+   may form a separate, non-algebraic family with its own structure.

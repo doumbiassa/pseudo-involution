@@ -46,14 +46,22 @@ def phi_from_even_params(even_params: dict, N: int):
             coeffs[k] = sp.sympify(v)
 
     for n in range(3, N + 1, 2):
+        # The equation [z^n] (phi(phi(z)) - z) = 0 is linear in the unknown
+        # b_n. Skip sp.solve and sp.simplify — both are expensive when the
+        # coefficients are polynomials in symbolic parameters — and extract
+        # b_n directly as -alpha/beta where alpha = eq|_{b_n=0} and
+        # beta = coefficient of b_n in eq.
         bn = sp.Symbol(f"_b_{n}")
         partial = sum(c * z**k for k, c in {**coeffs, n: bn}.items())
         composed = sp.series(partial.subs(z, partial), z, 0, n + 1).removeO()
         eq = sp.expand(composed - z).coeff(z, n)
-        sol = sp.solve(eq, bn)
-        if not sol:
-            raise RuntimeError(f"Recursion failed at n = {n}.")
-        coeffs[n] = sp.simplify(sol[0])
+        # eq = alpha + beta * bn. Extract both.
+        beta = eq.coeff(bn, 1)
+        alpha = eq.coeff(bn, 0)
+        if beta == 0:
+            raise RuntimeError(f"Recursion failed at n = {n}: coefficient of "
+                               f"b_n vanished, equation is over-determined.")
+        coeffs[n] = sp.cancel(-alpha / beta)
 
     return sum(c * z**k for k, c in sorted(coeffs.items()))
 

@@ -16,7 +16,9 @@ For every discovery whose recursion parameters are recorded:
 Outputs:
 
   data/discoveries/closed_form_search_results.json
-  notes/closed_form_search.md
+  notes/closed_form_search_run_report.md  (machine-generated; the
+      curated analysis with the family theorem lives at
+      notes/closed_form_search.md and is updated by hand.)
 
 The summary reports both raw hit-rate and the cold-vs-warm speedup
 of the prior, demonstrating the meta-loop's measurable contribution.
@@ -35,9 +37,13 @@ from psinv.closed_form.sequence_extender import extend_leftmost_column
 ROOT = Path(__file__).resolve().parents[2]
 IN_PATH = ROOT / "data" / "discoveries" / "all_discoveries.json"
 OUT_JSON = ROOT / "data" / "discoveries" / "closed_form_search_results.json"
-OUT_MD = ROOT / "notes" / "closed_form_search.md"
+# Machine-generated run report. The curated analysis with the family
+# theorem lives at notes/closed_form_search.md and should NOT be
+# clobbered by re-runs of this driver.
+OUT_MD = ROOT / "notes" / "closed_form_search_run_report.md"
 
 EXTENSION_N = 22
+EXTENSION_SECONDS_PER_LEVEL = 3.0  # short per-step; ladder falls fast
 N_VAL = 3
 PER_LEVEL_SECONDS = 4.0  # cap each fit attempt's wall-clock budget
 
@@ -60,7 +66,9 @@ def main() -> None:
     t_total = time.time()
 
     for i, d in enumerate(eligible):
-        ext = extend_leftmost_column(d, N=EXTENSION_N)
+        ext = extend_leftmost_column(
+            d, N=EXTENSION_N, seconds=EXTENSION_SECONDS_PER_LEVEL,
+        )
         if ext is None:
             continue
 
