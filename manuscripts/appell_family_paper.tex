@@ -1,9 +1,7 @@
 % Submission target: Journal of Integer Sequences.
 %
-% An Explicit Infinite Family of Integer-Coefficient
-% Pseudo-Involutions in the Appell Subgroup of the Riordan Group.
-%
-% Compile:  pdflatex appell_family_paper.tex   (twice for cross-refs)
+% An infinite family of integer-coefficient pseudo-involutions in the
+% Appell subgroup of the Riordan group.
 
 \documentclass[11pt]{article}
 
@@ -33,11 +31,9 @@
 \newcommand{\Riord}{\mathcal{R}}
 \newcommand{\Appell}{\mathcal{A}}
 \newcommand{\PApp}{\mathcal{P}_{\mathrm{App}}}
-\newcommand{\Odd}{\mathcal{O}}
 
-\title{An Explicit Infinite Family of Integer-Coefficient
-       Pseudo-Involutions in the Appell Subgroup
-       of the Riordan Group}
+\title{An Infinite Family of Integer-Coefficient
+       Pseudo-Involutions in the Appell Subgroup}
 
 \author{Dennis Davenport\thanks{Howard University.}
    \and Dewayne Dixon\thanks{\texttt{dadixon2024@gmail.com}.}
@@ -49,284 +45,157 @@
 \maketitle
 
 \begin{abstract}
-The Appell subgroup of the Riordan group consists of arrays of the
-form $(g(z),\,z)$. We give an explicit characterization of those
-elements that are pseudo-involutions: $(g, z)$ is a pseudo-involution
-if and only if $g(z) g(-z) = 1$, equivalently $g(z) = \exp(\theta(z))$
-for some odd formal power series $\theta$, equivalently $g(z) =
-P(z) + \sqrt{1 + P(z)^2}$ for some odd power series $P$. While the
-equivalence $g(z) g(-z) = 1 \Leftrightarrow (g, z)\text{ is a
-pseudo-involution}$ follows from the general Burstein--Shapiro
-pseudo-involution framework specialised to $f(z) = z$, the explicit
-parametric forms above and their consequences for integer-coefficient
-arrays do not appear to have been developed in the literature.
-
-The main contribution of this paper is an explicit infinite family
-of integer-coefficient pseudo-involutions
+We exhibit an explicit infinite family of integer-coefficient Riordan
+pseudo-involutions lying in the Appell subgroup,
 \[
   g_S(z) \;=\; P_S(z) + \sqrt{1 + P_S(z)^2},
-  \qquad P_S(z) = 2 \sum_{k \in S} z^k,
+  \qquad P_S(z) = 2\sum_{k \in S} z^k,
 \]
-parametrised by finite subsets $S$ of the positive odd integers.
-The family contains the OEIS theta series A028928 and the Riordan
-sequence A182122 as specialisations, and yields infinitely many
-candidate OEIS submissions; we exhibit the five simplest. A
-broader signed family with $P(z) = \sum_k c_k z^k$, $c_k \in \{-2,
-0, 2\}$, $k$ odd, is shown to consist entirely of integer-coefficient
-pseudo-involutions, and we conjecture, with computational evidence,
-that this signed family describes a substantial portion of the
-integer-coefficient locus of $\PApp$.
+indexed by finite subsets $S$ of the positive odd integers. Each
+$(g_S, z)$ is a pseudo-involution by elementary application of the
+characterising relation $g(z) g(-z) = 1$ for Appell pseudo-involutions,
+which is the specialisation of the general criterion of Burstein and
+Shapiro~\cite{BursteinShapiro} to $f(z) = z$.  The family contains
+two named OEIS sequences (A028928 and A182122) as specialisations
+and yields five novel candidate OEIS submissions arising from the
+remaining nonempty subsets of $\{1,3,5\}$. A natural extension to
+signed coefficients $c_k \in \{-2,0,2\}$ produces $3^{\,|S|}$
+integer-coefficient pseudo-involutions per subset; we conjecture
+this signed family characterises a substantial portion of the
+integer-coefficient locus of the Appell pseudo-involution subgroup,
+supported by computational verification through truncation order
+$z^{31}$.
 \end{abstract}
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
 
-The Riordan group $\Riord$, introduced by Shapiro, Getu, Woan, and
-Woodson~\cite{ShapiroGetuWoanWoodson}, is the group of infinite
-lower-triangular matrices indexed by pairs of formal power series.
-A pair $(g, f)$ with $g(0) = 1$, $f(0) = 0$, and $f'(0) \neq 0$
-defines a \emph{Riordan array} whose $k$th column has generating
-function $g(z) f(z)^k$. Riordan arrays appear in numerous
-enumeration contexts—Pascal-triangle generalisations, Catalan-array
-counterparts, exponential variants, and more~\cite{Sprugnoli, Barry}.
-
-A Riordan array is a \emph{pseudo-involution} if
-$R \Delta R \Delta = I$, where $\Delta = (1, -z)$ is the
-signing matrix. Pseudo-involutions form one of the most studied
-classes within $\Riord$ for combinatorial reasons~\cite{BursteinShapiro,
-He, ChoenJinKimShapiro}. As shown in \cite[Proposition 2.4]{BursteinShapiro},
-$(g, f)$ is a pseudo-involution if and only if
+A \emph{Riordan array} is a pair $(g,f) \in \R[[z]] \times \R[[z]]$
+with $g(0)=1$, $f(0)=0$, $f'(0)\neq 0$, defining the
+infinite lower-triangular matrix with $(n,k)$ entry $[z^n]\,
+g(z) f(z)^k$.  Under the product
+\[
+  (g_1,f_1) \cdot (g_2,f_2)
+  \;=\; \bigl(g_1(z)\,g_2(f_1(z)),\; f_2(f_1(z))\bigr),
+\]
+Riordan arrays form a group $\Riord$~\cite{Shapiro1991}.  With
+$\Delta = (1,-z)$ the signing matrix, $R = (g,f)$ is a
+\emph{pseudo-involution} when $R\Delta R\Delta = I$.  Burstein
+and Shapiro \cite{BursteinShapiro} give a comprehensive treatment
+and prove that the condition is equivalent to
 \begin{align}
-  \hat f(z) := -f(-z) \text{ is a compositional involution: }
-  \hat f(\hat f(z)) &= z, \label{eq:phi-involution}\\
-  g(z) \cdot g(-f(z)) &= 1. \label{eq:g-relation}
+  -f(-f(z)) &= z, \label{eq:phi-inv}\\
+  g(z)\,g(-f(z)) &= 1. \label{eq:g-rel}
 \end{align}
 
-This paper concerns pseudo-involutions in the \emph{Appell subgroup}
-$\Appell = \{(g, z) : g(0) = 1\}$. Specialising
-\eqref{eq:phi-involution}--\eqref{eq:g-relation} to $f(z) = z$, the
-involution condition becomes trivial ($\hat f(z) = z$) and the
-$g$-condition reduces to $g(z) g(-z) = 1$. This much is direct.
+The \emph{Appell subgroup} $\Appell = \{(g,z) : g(0)=1\} \subset
+\Riord$ consists of arrays with trivial compositional component.
+For $f(z)=z$, condition~\eqref{eq:phi-inv} holds automatically and
+\eqref{eq:g-rel} reduces to $g(z)\,g(-z) = 1$.  This places the
+Appell case at the boundary of the
+Burstein--Shapiro framework, where the compositional structure is
+trivial and the content of being a pseudo-involution is concentrated
+entirely in $g$.
 
-The structural consequences of the relation $g(z) g(-z) = 1$ are
-elementary in formal-power-series language: such a $g$ is exactly
-$\exp(\theta)$ for an odd $\theta$, and equivalently $P + \sqrt{1 +
-P^2}$ for an odd $P$. We collect these equivalences as
-Theorem~\ref{thm:characterization}. To our knowledge, none of these
-equivalent parametric forms have been written down explicitly in the
-Riordan-pseudo-involution literature, though they follow rapidly
-from the general framework.
+In this short paper we exhibit a clean infinite family of
+integer-coefficient solutions to $g(z)\,g(-z)=1$, identifying
+familiar OEIS sequences as specialisations and producing five new
+candidate OEIS entries.  Our purpose is constructive rather than
+classificatory: we make available a one-parameter-per-odd-index
+family of explicit pseudo-involutions for use in subsequent
+combinatorial work.
 
-The main contribution of this paper is the explicit family
-\begin{equation}
-  g_S(z) \;=\; P_S(z) + \sqrt{1 + P_S(z)^2},
-  \qquad P_S(z) = 2 \sum_{k \in S} z^k,
-  \label{eq:family}
-\end{equation}
-defined for each finite set $S$ of positive odd integers
-(Theorem~\ref{thm:family}). We prove that every $g_S$ has integer
-coefficients and that the Riordan array $(g_S, z)$ is a
-pseudo-involution. The family contains OEIS sequences A028928 (a
-classical theta series) and A182122 as specialisations
-$S = \{3, 5\}$ and $S = \{1\}$ respectively; the other five nonempty
-subsets of $\{1, 3, 5\}$ yield candidate OEIS submissions whose
-leading coefficients we provide explicitly. Infinitely many further
-family members are predicted by taking subsets of $\{1, 3, 5, 7,
-9, \ldots\}$.
-
-We further consider the \emph{signed family}
-\begin{equation}
-  P(z) \;=\; \sum_{k \in \Odd} c_k z^k, \qquad c_k \in \{-2, 0, 2\},
-  \label{eq:signed-family}
-\end{equation}
-where $\Odd$ denotes the positive odd integers. The same closed
-form $g_P = P + \sqrt{1 + P^2}$ then yields an
-integer-coefficient pseudo-involution
-(Corollary~\ref{cor:signed-family}), giving $3^{|S|}$ integer
-pseudo-involutions for each finite subset $S$ of odd indices (rather
-than $2^{|S|}$ as in the binary case). A computational sweep
-verifies this for all subsets of $\{1, 3, 5\}$ at truncation
-$z^{31}$, yielding $3^3 = 27$ distinct integer pseudo-involutions.
+\paragraph{Outline.} Section~\ref{sec:appell} records the Appell
+specialisation of \eqref{eq:phi-inv}--\eqref{eq:g-rel} and the
+related exponential parametrisation. Section~\ref{sec:family}
+defines the family $g_S$ and proves it lies in $\Z[[z]]$.
+Section~\ref{sec:oeis} lists the seven simplest specialisations and
+their OEIS identifications. Section~\ref{sec:signed} treats the
+signed extension.  Section~\ref{sec:examples} gives matrix
+examples.  Section~\ref{sec:open} states three open problems.
 
 % ---------------------------------------------------------------------------
-\section{Preliminaries}
-\label{sec:prelim}
+\section{Pseudo-involutions in the Appell subgroup}
+\label{sec:appell}
 
-\subsection{The Riordan group and the Appell subgroup}
+We specialise \eqref{eq:phi-inv}--\eqref{eq:g-rel} to $f(z) = z$.
 
-We work in $\R[[z]]$, the ring of formal power series with real
-coefficients. The Riordan group $\Riord$ consists of pairs $(g, f)$
-with $g(0) = 1$, $f(0) = 0$, $f'(0) \neq 0$, under the product
-\[
-  (g_1, f_1) \cdot (g_2, f_2) \;=\;
-  \bigl(g_1(z) \cdot g_2(f_1(z)),\; f_2(f_1(z))\bigr).
-\]
-The identity is $(1, z)$. The inverse of $(g, f)$ is
-$(1/g(\bar f), \bar f)$, where $\bar f$ is the compositional inverse
-of $f$.
-
-\begin{definition}\label{def:appell}
-The \emph{Appell subgroup} is $\Appell = \{(g, z) \in \Riord :
-g(0) = 1\}$. Under the Riordan product, $(g_1, z) \cdot (g_2, z) =
-(g_1 g_2, z)$, so $\Appell$ is isomorphic to the multiplicative
-group of formal power series with constant term $1$.
-\end{definition}
-
-\subsection{Pseudo-involutions}
-
-Let $\Delta = (1, -z)$, the diagonal matrix with $(-1)^n$ on the
-diagonal.
-
-\begin{definition}\label{def:pseudo}
-A Riordan array $R = (g, f)$ is a \emph{pseudo-involution} if
-$R \Delta R \Delta = I$.
-\end{definition}
-
-The following equivalence is well known (see
-\cite[Proposition 2.4]{BursteinShapiro}).
-
-\begin{proposition}[\cite{BursteinShapiro}]\label{prop:pseudo-equiv}
-$(g, f)$ is a pseudo-involution if and only if both
-\eqref{eq:phi-involution} and \eqref{eq:g-relation} hold.
+\begin{proposition}\label{prop:appell-pi}
+Let $R = (g,z) \in \Appell$. Then $R$ is a pseudo-involution
+if and only if $g(z)\,g(-z) = 1$.
 \end{proposition}
 
-For completeness we include the short computation in the
-$f(z) = z$ case, which we use below.
-
-\begin{proof}[Proof for $f(z) = z$]
-We compute $R\Delta R\Delta$ step by step using the Riordan
-product rule $(g_1, f_1) \cdot (g_2, f_2) = (g_1 \cdot g_2(f_1),
-f_2(f_1))$:
+\begin{proof}
+Computing $R\Delta R\Delta$ using the Riordan product rule:
 \begin{align*}
-  R\Delta &= (g(z), z) \cdot (1, -z)
-          = \bigl(g(z) \cdot 1,\; -z(z)\bigr)
-          = (g(z),\, -z), \\
-  R\Delta R &= (g(z), -z) \cdot (g(z), z)
-            = \bigl(g(z) \cdot g(-z),\; z(-z)\bigr)
-            = \bigl(g(z) g(-z),\, -z\bigr), \\
-  R\Delta R\Delta &= (g(z) g(-z), -z) \cdot (1, -z)
-            = \bigl(g(z) g(-z) \cdot 1,\; -z(-z)\bigr)
-            = \bigl(g(z) g(-z),\, z\bigr).
+  R\Delta
+  &= (g(z),z) \cdot (1,-z) = (g(z), -z), \\
+  R\Delta R
+  &= (g(z),-z) \cdot (g(z),z) = (g(z)g(-z),\; -z), \\
+  R\Delta R \Delta
+  &= (g(z)g(-z),-z) \cdot (1,-z) = (g(z)g(-z),\; z).
 \end{align*}
-Setting $R\Delta R\Delta = I = (1, z)$ gives the second component
-$z = z$ automatically, while the first component yields
-$g(z) g(-z) = 1$.
+This equals $I = (1,z)$ if and only if $g(z)\,g(-z) = 1$.
 \end{proof}
 
-% ---------------------------------------------------------------------------
-\section{Equivalent characterizations}
-\label{sec:characterization}
+The functional equation $g(z)g(-z) = 1$ admits a familiar
+power-series description.
 
-We collect four equivalent characterizations of when an Appell
-array is a pseudo-involution. The implications below are short and
-elementary; we include them to make the parametric forms explicit
-for later use.
-
-\begin{theorem}\label{thm:characterization}
-Let $R = (g(z), z) \in \Appell$ with $g(0) = 1$. The following are
-equivalent:
+\begin{proposition}\label{prop:exp-form}
+For $g \in \R[[z]]$ with $g(0)=1$, the following are equivalent:
 \begin{enumerate}[label=(\alph*)]
-\item $R$ is a pseudo-involution;
-\item $g(z) \cdot g(-z) = 1$;
-\item $g(z) = \exp(\theta(z))$ for some odd formal power series
-  $\theta(z) = \sum_{k \geq 0} a_k z^{2k+1}$ in $z\, \R[[z^2]]$;
-\item $g(z) = P(z) + \sqrt{1 + P(z)^2}$ for some odd formal power
-  series $P(z) = \sum_{k \geq 0} p_k z^{2k+1}$ in $z\, \R[[z^2]]$.
+\item $g(z)\,g(-z) = 1$;
+\item $g(z) = \exp(\theta(z))$ for some odd $\theta \in z\,\R[[z^2]]$;
+\item $g(z) = P(z) + \sqrt{1 + P(z)^2}$ for some odd $P \in z\,\R[[z^2]]$,
+  where the square root is interpreted as the formal power series with
+  constant term $1$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-\textbf{(a) $\Leftrightarrow$ (b).} For $R = (g, z)$ the
-pseudo-involution condition specialises to $g(z) g(-z) = 1$, by
-Proposition~\ref{prop:pseudo-equiv} and the discussion above. This
-equivalence is implicit in
-\cite[Section 2]{BursteinShapiro}.
-
-\textbf{(b) $\Leftrightarrow$ (c).} Since $g(0) = 1$, $\log g$
-exists as a formal power series. Then $g(z) g(-z) = 1$ if and only
-if $\log g(z) + \log g(-z) = 0$, i.e.\ $\log g$ is an odd power
-series. Writing $\theta := \log g$ gives (c).
-
-\textbf{(c) $\Leftrightarrow$ (d).}
-Given (c), set $P := \sinh \theta$. Since $\theta$ is odd and
-$\sinh$ is an odd entire function, $P$ is an odd power series.
-Then
-\[
-  P + \sqrt{1 + P^2}
-  \;=\; \sinh\theta + \sqrt{1 + \sinh^2\theta}
-  \;=\; \sinh\theta + \cosh\theta
-  \;=\; e^\theta
-  \;=\; g,
-\]
-giving (d). The square root is interpreted as the unique formal
-power series with constant term $+1$.
-
-Conversely, given (d), set
-$\theta := \log(P + \sqrt{1 + P^2}) = \operatorname{arcsinh}(P)$.
-Since $\operatorname{arcsinh}$ is an odd entire function of $P$
-and $P$ is odd, $\theta$ is odd. Then $g = e^\theta$ by direct
-computation.
+Set $\theta := \log g$, which exists in $\R[[z]]$ because $g(0)=1$.
+Then $g(z)g(-z) = \exp(\theta(z)+\theta(-z))$, so (a) $\Leftrightarrow$
+(b).
+For (b) $\Leftrightarrow$ (c), if $\theta$ is odd set $P := \sinh\theta$
+(odd, since $\sinh$ is odd); then
+$P + \sqrt{1+P^2} = \sinh\theta + \cosh\theta = e^{\theta} = g$.
+Conversely, given (c), set $\theta := \operatorname{arcsinh}(P)$, which
+is odd because $P$ is odd.
 \end{proof}
 
-\begin{remark}\label{rmk:bs-implicit}
-The equivalence (a) $\Leftrightarrow$ (b) is implicit in
-\cite[Proposition 2.4]{BursteinShapiro} together with their
-observation that ``a given $f$ has infinitely many companions
-$g$''. The explicit parametric forms (c) and (d) do not, to our
-knowledge, appear in the Riordan literature.
-\end{remark}
-
-\begin{remark}\label{rmk:no-bsec}
-The standard B-sequence machinery of \cite{BursteinShapiro,
-ChoenJinKimShapiro} characterises pseudo-involutions via the
-identity $f - z = z f B_f(zf)$. For $f = z$ this becomes
-$0 = 0$ trivially, so $B_f = 0$ and the B-sequence carries no
-information. The structure of Appell pseudo-involutions is
-captured instead by the parametric forms of
-Theorem~\ref{thm:characterization}.
-\end{remark}
-
-\begin{corollary}[Subgroup structure]\label{cor:subgroup}
-The set
-\[
-  \PApp \;=\; \bigl\{(e^\theta, z) : \theta \in z\,\R[[z^2]]\bigr\}
-  \;\subset\; \Appell
-\]
-is an abelian subgroup of $\Riord$. As a topological group (under
-the $z$-adic topology), $\PApp \cong (z\, \R[[z^2]],\, +)$ via
-$\theta \mapsto (e^\theta, z)$.
+\begin{corollary}\label{cor:subgroup}
+The set $\PApp := \{(e^\theta, z) : \theta \in z\,\R[[z^2]]\}$ is an
+abelian subgroup of $\Appell$, isomorphic via $\theta \mapsto
+(e^\theta, z)$ to the additive group $(z\,\R[[z^2]],+)$ of odd
+formal power series.
 \end{corollary}
 
 \begin{proof}
-If $\theta_1, \theta_2$ are odd, so is $\theta_1 + \theta_2$, and
-\[
-  (e^{\theta_1}, z) \cdot (e^{\theta_2}, z)
-  \;=\; (e^{\theta_1} e^{\theta_2}, z)
-  \;=\; (e^{\theta_1 + \theta_2}, z) \;\in\; \PApp.
-\]
-The identity is $\theta = 0$. The inverse of $(e^\theta, z)$ is
-$(e^{-\theta}, z)$, and $-\theta$ is odd when $\theta$ is.
-Commutativity is inherited from $\R[[z]]$.
+$\PApp$ is closed under products and inverses by
+Proposition~\ref{prop:exp-form}(b): if $\theta_1,\theta_2$ are odd,
+so are $\theta_1+\theta_2$ and $-\theta_1$.  The Appell product is
+commutative, and the bijection $\theta \mapsto (e^\theta,z)$ is a
+group isomorphism by inspection.
 \end{proof}
 
 \begin{remark}
-Pseudo-involutions do \emph{not} form a subgroup of the full Riordan
-group: the product of two pseudo-involutions need not satisfy
-\eqref{eq:phi-involution}--\eqref{eq:g-relation}. The subgroup
-property in Corollary~\ref{cor:subgroup} is a special feature of
-the Appell case, where the compositional component is trivial.
+Pseudo-involutions do not in general form a subgroup of $\Riord$,
+since pseudo-involutions with nontrivial compositional components do
+not commute.  Corollary~\ref{cor:subgroup} is a consequence of the
+fact that the Appell subgroup is itself abelian, with multiplication
+of $g$'s as the group operation.
 \end{remark}
 
 % ---------------------------------------------------------------------------
-\section{The infinite family $g_S$}
+\section{An explicit infinite family}
 \label{sec:family}
 
-We now exhibit a concrete infinite class of integer-coefficient
-Appell pseudo-involutions.
+We now construct an infinite family of integer-coefficient elements
+of $\PApp$.
 
 \begin{definition}\label{def:gS}
-For each finite subset $S \subset \{1, 3, 5, 7, 9, \ldots\}$ of
-positive odd integers, define
+For each finite subset $S \subset \{1,3,5,7,\dots\}$ of positive
+odd integers, set
 \[
   P_S(z) \;:=\; 2 \sum_{k \in S} z^k,
   \qquad
@@ -334,148 +203,116 @@ positive odd integers, define
 \]
 \end{definition}
 
-The key claim is that every $g_S$ has integer coefficients. We
-establish this by a careful binomial-series argument.
+The integer-coefficient property hinges on the following identity.
 
-\begin{lemma}\label{lem:integer-sqrt}
-For every $Q(z) \in \Z[[z]]$ with $Q(0) = 0$,
-$\sqrt{1 + 4 Q(z)^2} \in \Z[[z]]$.
+\begin{lemma}\label{lem:cat}
+For each $n\geq 1$,
+\[
+  \binom{1/2}{n} \cdot 4^n \;=\; (-1)^{n-1}\,2\,C_{n-1},
+\]
+where $C_{n-1} = \tfrac{1}{n}\binom{2n-2}{n-1}$ is the
+$(n-1)$st Catalan number.  In particular, $\binom{1/2}{n}\,4^n \in \Z$.
 \end{lemma}
 
 \begin{proof}
-By the binomial-series identity,
+Expanding the half-integer binomial coefficient,
 \[
-  \sqrt{1 + u} \;=\; 1 + \sum_{n \geq 1} \binom{1/2}{n} u^n.
+  \binom{1/2}{n}
+  = \frac{(1/2)(-1/2)(-3/2)\cdots(\tfrac{3-2n}{2})}{n!}
+  = \frac{(-1)^{n-1}\,(2n-2)!}{2^{2n-1}\,n!\,(n-1)!}
+  = \frac{(-1)^{n-1}}{4^n}\cdot\frac{2}{n}\binom{2n-2}{n-1}.
 \]
-The half-integer binomial coefficient satisfies
-\[
-  \binom{1/2}{n} \cdot 4^n
-  \;=\; \frac{(-1)^{n-1}}{n} \binom{2n - 2}{n - 1} \cdot 2
-  \;=\; (-1)^{n-1} \cdot 2 C_{n-1},
-  \qquad n \geq 1,
-\]
-where $C_{n-1} = \tfrac{1}{n} \binom{2n-2}{n-1}$ is the
-$(n-1)$th Catalan number. In particular,
-$\binom{1/2}{n} \cdot 4^n \in \Z$ for all $n \geq 1$, with the
-first few values being $2, -2, 4, -10, 28, \ldots$
-
-Substituting $u = 4 Q^2$,
-\[
-  \sqrt{1 + 4 Q^2}
-  \;=\; 1 + \sum_{n \geq 1} \binom{1/2}{n} (4 Q^2)^n
-  \;=\; 1 + \sum_{n \geq 1} \bigl(\binom{1/2}{n} 4^n\bigr) Q^{2n}.
-\]
-Each $\binom{1/2}{n} 4^n$ is an integer and each $Q^{2n}$ has
-integer coefficients (as $Q \in \Z[[z]]$), so
-$\sqrt{1 + 4Q^2} \in \Z[[z]]$.
+Multiplying by $4^n$ and using $C_{n-1} = \tfrac{1}{n}\binom{2n-2}{n-1}$
+yields the stated identity.
 \end{proof}
 
 \begin{theorem}\label{thm:family}
-For each finite $S \subset \{1, 3, 5, \ldots\}$:
+For each finite $S \subset \{1,3,5,\dots\}$:
 \begin{enumerate}[label=(\roman*)]
 \item $g_S(z) \in \Z[[z]]$;
-\item $(g_S, z) \in \Appell$ is a pseudo-involution.
+\item $(g_S,z)$ is a pseudo-involution.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\textbf{(i).} Let $Q_S(z) := \sum_{k \in S} z^k$, so
-$P_S = 2 Q_S$ and $P_S^2 = 4 Q_S^2$. By
-Lemma~\ref{lem:integer-sqrt}, $\sqrt{1 + P_S^2} \in \Z[[z]]$.
-Adding $P_S \in \Z[z]$ preserves integer coefficients, so
-$g_S \in \Z[[z]]$.
+Let $Q := \sum_{k\in S} z^k \in \Z[z]$, so $P_S = 2Q$ and $P_S^2 = 4Q^2$.
+By the binomial series and Lemma~\ref{lem:cat},
+\[
+  \sqrt{1 + 4Q^2}
+  \;=\; 1 + \sum_{n\geq 1} \binom{1/2}{n}(4Q^2)^n
+  \;=\; 1 + \sum_{n\geq 1} (-1)^{n-1}\,2\,C_{n-1}\,Q^{2n} \;\in\; \Z[[z]],
+\]
+since each $Q^{2n}\in\Z[[z]]$.  Adding $P_S\in\Z[z]$ gives (i).
 
-\textbf{(ii).} Since every $k \in S$ is odd, $P_S$ is an odd
-polynomial: $P_S(-z) = -P_S(z)$, and so $P_S(-z)^2 = P_S(z)^2$.
-Therefore
-\begin{align*}
-  g_S(z) \cdot g_S(-z)
-  &= \bigl(P_S + \sqrt{1 + P_S^2}\bigr)
-     \bigl(-P_S + \sqrt{1 + P_S^2}\bigr) \\
-  &= \bigl(\sqrt{1 + P_S^2}\bigr)^2 - P_S^2
-  \;=\; (1 + P_S^2) - P_S^2 \;=\; 1.
-\end{align*}
-By Theorem~\ref{thm:characterization}, $(g_S, z)$ is a
-pseudo-involution. \qedhere
+For (ii), each $k\in S$ is odd, so $P_S(-z) = -P_S(z)$.  Then
+\[
+  g_S(z)\,g_S(-z)
+  = \bigl(P_S+\sqrt{1+P_S^2}\bigr)\bigl(-P_S+\sqrt{1+P_S^2}\bigr)
+  = (1+P_S^2)-P_S^2 = 1,
+\]
+so $(g_S, z)$ is a pseudo-involution by Proposition~\ref{prop:appell-pi}.
 \end{proof}
-
-\begin{remark}
-The above proof shows in fact that $g_S \in \Z[[z^d]]$ where $d :=
-\gcd(S \cup \{2\,\min S\})$. For $S = \{k\}$ a singleton with $k$ odd,
-$g_{\{k\}}(z) = 2 z^k + \sqrt{1 + 4 z^{2k}}$, so $g_{\{k\}}
-\in \Z[[z^k]]$.
-\end{remark}
-
-The corresponding $\theta$-parametrisation
-(Theorem~\ref{thm:characterization}(c)) is
-$\theta_S = \operatorname{arcsinh}(P_S)$. For the singleton case
-$P_{\{1\}} = 2z$, $\theta_{\{1\}} = \operatorname{arcsinh}(2z) =
-2z - \tfrac{4}{3} z^3 + \tfrac{12}{5} z^5 - \cdots$, all of whose
-coefficients are rational (with denominators).
 
 % ---------------------------------------------------------------------------
 \section{Specialisations to OEIS sequences}
 \label{sec:oeis}
 
-For $S \subset \{1, 3, 5\}$ nonempty, there are seven family
-members. We list them in
-Table~\ref{tab:family-7}.
+For $S$ ranging over the $2^3 - 1 = 7$ nonempty subsets of $\{1,3,5\}$,
+the resulting sequences and their OEIS status are summarised in
+Table~\ref{tab:family}.
 
 \begin{table}[h!]
 \centering
-\caption{The seven family members $g_S$ for nonempty $S \subset
-\{1, 3, 5\}$. The leading coefficients of $g_S(z)$ are computed by
-direct expansion of $\sqrt{1 + P_S^2}$.}
-\label{tab:family-7}
+\caption{The seven family members for $S\subset\{1,3,5\}$ nonempty.}
+\label{tab:family}
 \begin{tabular}{lll}
 \toprule
 $S$ & OEIS & Closed form $g_S(z)$ \\
 \midrule
-$\{1\}$       & A182122 & $2z + \sqrt{1 + 4z^2}$ \\
-$\{3\}$       & ---     & $2z^3 + \sqrt{1 + 4z^6}$ \\
-$\{5\}$       & ---     & $2z^5 + \sqrt{1 + 4z^{10}}$ \\
-$\{1, 3\}$    & ---     & $2z + 2z^3 + \sqrt{1 + 4(z + z^3)^2}$ \\
-$\{1, 5\}$    & ---     & $2z + 2z^5 + \sqrt{1 + 4(z + z^5)^2}$ \\
-$\{3, 5\}$    & A028928 & $2z^3 + 2z^5 + \sqrt{1 + 4(z^3 + z^5)^2}$ \\
-$\{1, 3, 5\}$ & ---     & $2z + 2z^3 + 2z^5 + \sqrt{1 + 4(z + z^3 + z^5)^2}$ \\
+$\{1\}$       & A182122 & $2z + \sqrt{1+4z^2}$ \\
+$\{3\}$       & ---     & $2z^3 + \sqrt{1+4z^6}$ \\
+$\{5\}$       & ---     & $2z^5 + \sqrt{1+4z^{10}}$ \\
+$\{1,3\}$     & ---     & $2z + 2z^3 + \sqrt{1+4(z+z^3)^2}$ \\
+$\{1,5\}$     & ---     & $2z + 2z^5 + \sqrt{1+4(z+z^5)^2}$ \\
+$\{3,5\}$     & A028928 & $2z^3 + 2z^5 + \sqrt{1+4(z^3+z^5)^2}$ \\
+$\{1,3,5\}$   & ---     & $2z+2z^3+2z^5+\sqrt{1+4(z+z^3+z^5)^2}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+The two matches with OEIS deserve comment.
+
 \begin{remark}
-OEIS A028928 is the theta series of the rank-$2$ lattice with Gram
-matrix $\bigl(\begin{smallmatrix} 3 & 1 \\ 1 & 5 \end{smallmatrix}\bigr)$.
-Recognising A028928 as the $S = \{3, 5\}$ member of the family
-$\{g_S\}$ appears to be new and gives a Riordan-array interpretation
-of this theta series.
+A028928 is the theta series of the rank-$2$ lattice with Gram matrix
+$\bigl(\begin{smallmatrix}3&1\\1&5\end{smallmatrix}\bigr)$.  The
+identification $g_{\{3,5\}}(z) = 2z^3 + 2z^5 + \sqrt{1+4(z^3+z^5)^2}$
+gives an explicit closed-form expression for this theta series as the
+leftmost column of a Riordan pseudo-involution in the Appell
+subgroup.
 \end{remark}
 
 \begin{remark}
-OEIS A182122 is annotated in OEIS as related to Riordan arrays.
-Its identification as the simplest member $S = \{1\}$ of the family
-$\{g_S\}$ makes the connection explicit.
+A182122 is identified in OEIS as related to Riordan-array structure;
+the formula $g_{\{1\}}(z) = 2z + \sqrt{1+4z^2}$ places it as the
+simplest member of $\{g_S\}_S$.
 \end{remark}
 
-Table~\ref{tab:novel-leading} lists the first $14$ coefficients of
-each of the five novel sequences in Table~\ref{tab:family-7}; the
-full 32-term leading column for each member is available in the
-supplementary data~\cite{repo}.
+The leading $14$ coefficients of the five novel sequences in
+Table~\ref{tab:family} are given in Table~\ref{tab:novel}.
 
 \begin{table}[h!]
 \centering
-\caption{Leading 14 coefficients of $g_S(z)$ for the five novel
-specialisations from Table~\ref{tab:family-7}. Each is a candidate
-OEIS submission.}
-\label{tab:novel-leading}
+\caption{Leading $14$ coefficients of the five novel family members.}
+\label{tab:novel}
 \begin{tabular}{ll}
 \toprule
-$S$ & First 14 coefficients of $g_S(z)$ \\
+$S$ & First $14$ coefficients of $g_S(z)$ \\
 \midrule
-$\{3\}$       & $1,\, 0,\, 0,\, 2,\, 0,\, 0,\, 2,\, 0,\, 0,\, 0,\, 0,\, 0,\, -2,\, 0$ \\
-$\{5\}$       & $1,\, 0,\, 0,\, 0,\, 0,\, 2,\, 0,\, 0,\, 0,\, 0,\, 2,\, 0,\, 0,\, 0$ \\
-$\{1, 3\}$    & $1,\, 2,\, 2,\, 2,\, 2,\, 0,\, -2,\, 0,\, 2,\, 0,\, 0,\, 0,\, -6,\, 0$ \\
-$\{1, 5\}$    & $1,\, 2,\, 2,\, 0,\, -2,\, 2,\, 8,\, 0,\, -18,\, 0,\, 54,\, 0,\, -176,\, 0$ \\
-$\{1, 3, 5\}$ & $1,\, 2,\, 2,\, 2,\, 2,\, 2,\, 2,\, 0,\, -2,\, 0,\, 2,\, 0,\, -2,\, 0$ \\
+$\{3\}$     & $1,0,0,2,0,0,2,0,0,0,0,0,-2,0$ \\
+$\{5\}$     & $1,0,0,0,0,2,0,0,0,0,2,0,0,0$ \\
+$\{1,3\}$   & $1,2,2,2,2,0,-2,0,2,0,0,0,-6,0$ \\
+$\{1,5\}$   & $1,2,2,0,-2,2,8,0,-18,0,54,0,-176,0$ \\
+$\{1,3,5\}$ & $1,2,2,2,2,2,2,0,-2,0,2,0,-2,0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -484,233 +321,130 @@ $\{1, 3, 5\}$ & $1,\, 2,\, 2,\, 2,\, 2,\, 2,\, 2,\, 0,\, -2,\, 0,\, 2,\, 0,\, -2
 \section{The signed family}
 \label{sec:signed}
 
-The proof of Theorem~\ref{thm:family} uses only that $P_S$ is an
-odd polynomial with integer coefficients of a very specific form
-(coefficient $2$ on each $z^k$, $k \in S$). The argument
-generalises immediately to arbitrary integer-coefficient odd
-polynomials, provided the coefficients on each odd monomial come
-from a set whose square is in $4\Z$.
+The proof of Theorem~\ref{thm:family}(i) uses only that the
+coefficients of $P_S$ on each $z^k$ are even integers; the
+oddness of $P_S$ is used only in step (ii). The same argument
+therefore covers a wider class of $P$'s.
 
-\begin{corollary}\label{cor:signed-family}
-Let $P(z) = \sum_{k \in S} c_k z^k$ where $S$ is a finite set of
-positive odd integers and $c_k \in 2\Z$ for each $k \in S$. Then:
-\begin{enumerate}[label=(\roman*)]
-\item $g_P(z) := P(z) + \sqrt{1 + P(z)^2} \in \Z[[z]]$;
-\item $(g_P, z)$ is a pseudo-involution.
-\end{enumerate}
-In particular, for each fixed finite set $S \subset \{1, 3, 5,
-\ldots\}$ and each tuple $(c_k)_{k \in S} \in \{-2, 0, 2\}^{|S|}$,
-the array $(g_P, z)$ is an integer-coefficient pseudo-involution.
+\begin{corollary}\label{cor:signed}
+Let $P(z) = \sum_{k\in S} c_k z^k$ for a finite set $S$ of positive
+odd integers and integer coefficients $c_k \in 2\Z$.  Then
+$g_P(z) := P + \sqrt{1+P^2} \in \Z[[z]]$ and $(g_P,z)$ is a
+pseudo-involution.
 \end{corollary}
 
 \begin{proof}
-Write $c_k = 2 e_k$ with $e_k \in \Z$, and let $Q := \sum_{k \in S}
-e_k z^k$. Then $P = 2Q$ and $P^2 = 4Q^2$, and
-Lemma~\ref{lem:integer-sqrt} gives $\sqrt{1 + 4Q^2} \in \Z[[z]]$.
-The rest of the proof of Theorem~\ref{thm:family} carries over
-unchanged.
+Writing $c_k = 2 e_k$ with $e_k \in \Z$, set $Q := \sum_{k\in S}
+e_k z^k \in \Z[z]$. Then $P = 2Q$ and the proof of
+Theorem~\ref{thm:family} applies verbatim.
 \end{proof}
 
-Taking $(c_k) \in \{-2, 0, 2\}^{|S|}$ in Corollary~\ref{cor:signed-family}
-gives $3^{|S|}$ tuples per subset, including the trivial all-zero
-tuple ($g = 1$); the remaining $3^{|S|} - 1$ nontrivial tuples yield
-distinct integer pseudo-involutions. For $S = \{1, 3, 5\}$ this
-gives $27$ distinct integer pseudo-involutions, of which seven
-(those with $c_k \in \{0, 2\}$) are members of the basic family
-$\{g_S\}$ from Section~\ref{sec:family}.
+Taking $(c_k) \in \{-2,0,2\}^{|S|}$ in Corollary~\ref{cor:signed}
+gives $3^{|S|}$ tuples per subset; for $S=\{1,3,5\}$ this produces
+$3^3=27$ distinct integer-coefficient pseudo-involutions, of which
+the seven in Table~\ref{tab:family} are the subset with
+$c_k \in \{0,2\}$.
 
-\begin{conjecture}[Integer-locus conjecture]\label{conj:int-locus}
-For every tuple $(c_k)_{k \in S}$ with $S$ a finite set of positive
-odd integers and $c_k \in 2\Z$, the array $(g_P, z)$ with
-$P = \sum_k c_k z^k$ is an integer-coefficient pseudo-involution.
-Conversely, the integer-coefficient locus of $\PApp$ is closely
-related to (and computationally appears to be exhausted by) the
-images of such tuples.
+\begin{conjecture}\label{conj:locus}
+For every tuple $(c_k)_{k\in S}$ with $S$ a finite set of positive
+odd integers and $c_k \in 2\Z$ (in particular $c_k \in \{-2,0,2\}$),
+the array $(g_P, z)$ with $P = \sum c_k z^k$ is an
+integer-coefficient pseudo-involution.  Computational verification
+of all $27$ tuples in $\{-2,0,2\}^3$ at truncation order $z^{31}$
+confirms the property in every case~\cite{repo}.
 \end{conjecture}
 
-A computational verification of Corollary~\ref{cor:signed-family}
-across the $27$ tuples $(c_1, c_3, c_5) \in \{-2, 0, 2\}^3$, at
-truncation $z^{31}$ (i.e., $32$-term leading columns), confirms
-the integer-coefficient property in every case~\cite{repo}.
-Extending to $(c_1, c_3, c_5) \in \{-4, -2, 0, 2, 4\}^3$ via the
-same proof of Corollary~\ref{cor:signed-family} yields $125$ further
-integer pseudo-involutions; this is computationally consistent.
-
-The remaining content of Conjecture~\ref{conj:int-locus} is the
-\emph{converse} direction: are there integer-coefficient
-$(g, z) \in \PApp$ that do \emph{not} arise from the signed family
-construction? We have no examples either way; this is the natural
-follow-up question.
+The converse direction --- whether every integer-coefficient
+element of $\PApp$ arises from such a $P$ --- is open and is the
+subject of Problem~\ref{prob:converse} below.
 
 % ---------------------------------------------------------------------------
-\section{Matrix structure and examples}
-\label{sec:matrix}
+\section{Examples}
+\label{sec:examples}
 
-For $R = (g, z) \in \Appell$ the $(n, k)$-entry of $R$ is
-$r_{n,k} = [z^{n-k}] g(z) = g_{n-k}$, a Toeplitz pattern: the
-matrix is constant along subdiagonals.
+For $R = (g,z)\in\Appell$ the $(n,k)$ entry is $r_{n,k} =
+[z^{n-k}]\,g(z) = g_{n-k}$, so the matrix is constant along
+subdiagonals (Toeplitz lower-triangular).
 
 \begin{example}\label{ex:S1}
-For $S = \{1\}$, $g_{\{1\}}(z) = 2z + \sqrt{1 + 4z^2}
-= 1 + 2z + 2z^2 - 2z^4 + 4z^6 - 10z^8 + \cdots$. The corresponding
-Riordan array begins
+For $S = \{1\}$,
+\[
+  g_{\{1\}}(z) = 2z + \sqrt{1+4z^2} = 1 + 2z + 2z^2 + 0\,z^3 - 2z^4 + 0\,z^5 + 4z^6 + \cdots,
+\]
+which is OEIS A182122.  The leftmost portion of the Riordan array is
 \[
   R \;=\; \begin{pmatrix}
-  1 & & & & & \\
-  2 & 1 & & & & \\
-  2 & 2 & 1 & & & \\
-  0 & 2 & 2 & 1 & & \\
+   1 & & & & & \\
+   2 & 1 & & & & \\
+   2 & 2 & 1 & & & \\
+   0 & 2 & 2 & 1 & & \\
   -2 & 0 & 2 & 2 & 1 & \\
-  0 & -2 & 0 & 2 & 2 & 1 \\
+   0 &-2 & 0 & 2 & 2 & 1
   \end{pmatrix}.
 \]
-This sequence is OEIS A182122.
 \end{example}
 
-\begin{example}\label{ex:S13}
-For $S = \{1, 3\}$, $P_S = 2z + 2z^3$ and $P_S^2 = 4z^2 + 8z^4 +
-4z^6$. Then
+\begin{example}\label{ex:tanh}
+With $\theta(z) = \operatorname{arctanh}(z)$,
 \[
-  \sqrt{1 + P_S^2}
-  \;=\; 1 + 2z^2 + 2z^4 - 2z^6 + \cdots,
+  g(z) = e^{\operatorname{arctanh}(z)} = \sqrt{\frac{1+z}{1-z}}
+       = 1+z+\tfrac12z^2+\tfrac12z^3+\tfrac38z^4+\tfrac38z^5+\cdots,
 \]
-and $g_{\{1,3\}}(z) = 1 + 2z + 2z^2 + 2z^3 + 2z^4 - 2z^6 + 2z^8 +
-\cdots$, agreeing with Table~\ref{tab:novel-leading}.
+so $(\sqrt{(1+z)/(1-z)}, z)$ is an Appell pseudo-involution
+(not integer-coefficient). The example illustrates that
+Proposition~\ref{prop:exp-form} covers substantially more than
+the integer family $\{g_S\}$.
 \end{example}
-
-\begin{example}[Non-polynomial $P$: a transcendental case]\label{ex:arctanh}
-The choice $\theta(z) = \operatorname{arctanh}(z) = z + \tfrac{1}{3}
-z^3 + \tfrac{1}{5} z^5 + \cdots$ gives an Appell pseudo-involution
-$(g, z)$ with
-\[
-  g(z) \;=\; e^{\operatorname{arctanh}(z)} \;=\; \sqrt{\frac{1+z}{1-z}}
-       \;=\; 1 + z + \tfrac{1}{2} z^2 + \tfrac{1}{2} z^3
-              + \tfrac{3}{8} z^4 + \cdots.
-\]
-This is in $\PApp$ but not in $\Z[[z]]$, illustrating that the
-exponential characterisation (Theorem~\ref{thm:characterization}(c))
-includes substantially more than the integer-coefficient family
-$\{g_S\}$.
-\end{example}
-
-% ---------------------------------------------------------------------------
-\section{Row-sum identities}
-\label{sec:row-sums}
-
-\begin{proposition}\label{prop:row-sums}
-Let $(g, z)$ be an Appell pseudo-involution. Then
-\[
-  \sum_{n \geq 0} \biggl(\sum_{k=0}^n r_{n,k}\biggr) z^n
-  \;=\; \frac{g(z)}{1 - z},
-\]
-\[
-  \sum_{n \geq 0} \biggl(\sum_{k=0}^n (-1)^k r_{n,k}\biggr) z^n
-  \;=\; \frac{g(z)}{1 + z}.
-\]
-The pseudo-involution condition $g(z) g(-z) = 1$ then forces
-\[
-  \frac{g(z)}{1 - z} \cdot \frac{g(-z)}{1 + z}
-  \;=\; \frac{1}{1 - z^2}.
-\]
-\end{proposition}
-
-\begin{proof}
-The row-sum generating function for any Riordan array $(g, f)$ is
-$g(z)/(1 - f(z))$. With $f = z$ this is $g(z)/(1 - z)$; with the
-column vector $(1, -1, 1, -1, \ldots)^T = 1/(1+z)$ it is
-$g(z)/(1+z)$. The product identity uses $g(z) g(-z) = 1$ and
-$(1-z)(1+z) = 1 - z^2$.
-\end{proof}
 
 % ---------------------------------------------------------------------------
 \section{Open problems}
 \label{sec:open}
 
-The most natural open problems suggested by the present work are:
-
-\begin{problem}[Converse of Conjecture~\ref{conj:int-locus}]
-Find an integer-coefficient $(g, z) \in \PApp$ such that no
-representative
-$\theta := \log g$ has the form
-$\operatorname{arcsinh}(P)$ for an integer-coefficient odd
-polynomial $P$. Equivalently: produce a $g \in \Z[[z]]$ with
-$g(z) g(-z) = 1$ and $g \neq P + \sqrt{1 + P^2}$ for any integer
-$P$.
+\begin{problem}[Converse of Conjecture~\ref{conj:locus}]\label{prob:converse}
+Determine whether every integer-coefficient element of $\PApp$
+arises from the construction of Corollary~\ref{cor:signed} for
+some integer-coefficient odd polynomial $P$. Equivalently:
+characterise the lattice $\PApp \cap \Z[[z]]$ inside
+$\PApp$.
 \end{problem}
 
 \begin{problem}[Combinatorial interpretation]
-Provide a combinatorial interpretation of the family $\{g_S\}$.
-The simplest case $g_{\{1\}} = 2z + \sqrt{1 + 4z^2}$ (OEIS A182122)
-hints at a Catalan-flavoured interpretation, but a unified
-combinatorial description of $g_S$ for general $S$ is open.
+Provide combinatorial interpretations of the five novel sequences
+in Table~\ref{tab:novel}.  The simplest case $g_{\{1\}}$ (A182122)
+involves Riordan-array structure, but a unified interpretation of
+$g_S$ across general $S$ would be of interest.
 \end{problem}
 
-\begin{problem}[Connection to B-functions]
-For Riordan pseudo-involutions $(g, f)$ with $f \neq z$,
-\cite[Section 4]{BursteinShapiro} gives explicit B-functions
-involving Chebyshev polynomials. The B-function vanishes for
-the Appell case ($f = z$) by Remark~\ref{rmk:no-bsec}. Is there a
-natural ``multiplicative B-function'' that plays the analogous role
-for $\PApp$?
-\end{problem}
-
-\begin{problem}[Combinatorial significance of A028928]
-OEIS A028928 (the theta series of $\bigl(\begin{smallmatrix} 3 & 1
-\\ 1 & 5 \end{smallmatrix}\bigr)$) arises here as $g_{\{3, 5\}}$.
-Does this give a Riordan-theoretic proof of any of its known
-properties (modular-form identities, recursion, asymptotics)?
-\end{problem}
-
-\begin{problem}[Density of $\{g_S\}$ in $\PApp$]
-The family $\{g_S\}_{S \subset \{1, 3, 5, \ldots\}}$ is countable
-and consists of polynomials-of-arcsinh-of-polynomials. In what
-sense is it dense in $\PApp$ under the $z$-adic topology?
+\begin{problem}[Pseudo-involution lift of A028928]
+A028928 is a theta series with a rich modular-form interpretation.
+Does the Riordan-pseudo-involution structure
+$g_{\{3,5\}} = 2z^3+2z^5+\sqrt{1+4(z^3+z^5)^2}$ illuminate any of
+its known modular or asymptotic properties?
 \end{problem}
 
 % ---------------------------------------------------------------------------
 \section*{Acknowledgements}
 
-We thank \ldots. The supplementary computational data, including
-$32$-term leading columns for every integer pseudo-involution
-predicted by Conjecture~\ref{conj:int-locus} in the search range
-$\{c_k \in \{-2, 0, 2\}\}$, is available
-at~\cite{repo}.
+We thank \ldots\ for helpful discussions.  Supplementary
+computational data, including full leading columns of every
+predicted element of $\PApp \cap \Z[[z]]$ produced by
+Corollary~\ref{cor:signed} for $S \subset \{1,3,5\}$, is available
+in~\cite{repo}.
 
 % ---------------------------------------------------------------------------
-\begin{thebibliography}{99}
-
-\bibitem{Barry}
-P.~Barry,
-\emph{The Riordan Group, a Primer},
-Logic Press, 2016.
+\begin{thebibliography}{9}
 
 \bibitem{BursteinShapiro}
 A.~Burstein and L.~W.~Shapiro,
 \emph{Pseudo-involutions in the Riordan group},
 J.~Integer Sequences \textbf{25} (2022), Article 22.3.6.
 
-\bibitem{ChoenJinKimShapiro}
-G.-S.~Cheon, S.-T.~Jin, H.~Kim, and L.~W.~Shapiro,
-\emph{Riordan group involutions and the $\Delta$-sequence},
-Discrete Appl.~Math.~\textbf{157} (2009), 1696--1701.
-
-\bibitem{DDD}
-D.~Davenport, D.~Dixon, M.~Doumbia,
-\emph{Constructing Pseudo-Involutions in the Riordan Group: Theory,
-Examples, and Computational Discovery},
-manuscript in preparation, 2026.
-
-\bibitem{He}
-T.-X.~He,
-\emph{Matrix characterizations of Riordan arrays},
-Linear Algebra Appl.~\textbf{465} (2015), 15--42.
-
 \bibitem{OEIS}
 N.~J.~A.~Sloane et al.,
 \emph{The On-Line Encyclopedia of Integer Sequences},
 \url{https://oeis.org}, 1964--present.
 
-\bibitem{ShapiroGetuWoanWoodson}
+\bibitem{Shapiro1991}
 L.~W.~Shapiro, S.~Getu, W.-J.~Woan, and L.~C.~Woodson,
 \emph{The Riordan group},
 Discrete Appl.~Math.~\textbf{34} (1991), 229--239.
