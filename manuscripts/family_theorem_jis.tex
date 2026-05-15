@@ -293,14 +293,18 @@ formulas for the forced odd $b_n$ in terms of the free even
 $b_2, b_4, b_6, \ldots$:
 
 \begin{lemma}\label{lem:odd-b-identities}
-The first four forced odd-$b$ values are explicit integer-coefficient
+The first five forced odd-$b$ values are explicit integer-coefficient
 polynomials in the free even-$b$ values:
 \begin{align}
   b_3 &= -b_2^2, \\
   b_5 &= 2 b_2^4 - 3 b_2 b_4, \\
   b_7 &= -13 b_2^6 + 18 b_2^3 b_4 - 4 b_2 b_6 - 2 b_4^2, \\
-  b_9 &= 145 b_2^8 - 221 b_2^5 b_4 + 35 b_2^3 b_6
-         + 50 b_2^2 b_4^2 - 5 b_2 b_8 - 5 b_4 b_6.
+  b_9 &= 145 b_2^8 - 221 b_2^5 b_4 + 35 b_2^3 b_6 + 50 b_2^2 b_4^2
+         - 5 b_2 b_8 - 5 b_4 b_6, \\
+  b_{11} &= -2328 b_2^{10} + 3879 b_2^7 b_4 - 1263 b_2^4 b_4^2
+            + 55 b_2 b_4^3 \nonumber \\
+          &\quad - 561 b_2^5 b_6 + 171 b_2^2 b_4 b_6 - 3 b_6^2
+            + 61 b_2^3 b_8 - 6 b_4 b_8 - 6 b_2 b_{10}.
 \end{align}
 \end{lemma}
 
@@ -310,8 +314,9 @@ a polynomial in $b_2, b_4, b_6, \ldots, b_n$ and solving the
 resulting linear equation in $b_n$. The computations were carried
 out symbolically in SymPy with all $b$-values left as
 indeterminates; the $b_3$ identity matches the paper, the $b_5$
-identity corrects Eq.~(10), and the $b_7$ and $b_9$ identities are
-new. Verification at $(b_2, b_4, b_6) = (1, 1, 0)$: the forced
+identity corrects Eq.~(10), and the $b_7$, $b_9$, and $b_{11}$
+identities are new (the $b_{11}$ identity required $\approx 44$
+minutes of CPU time in SymPy at full symbolic precision). Verification at $(b_2, b_4, b_6) = (1, 1, 0)$: the forced
 value is $b_7 = 3$, and $\Phii(\Phii(z)) \equiv z \pmod{z^{20}}$.
 \end{proof}
 
@@ -323,15 +328,15 @@ Theorem~4.1 of \cite{ref:ddd2026}, which only guarantees that the
 forced odd-$b$ values are \emph{rational} functions of the even
 ones. In fact:
 
-\begin{proposition}[Empirical, proved through $n = 9$]
+\begin{proposition}[Proved by direct symbolic computation through $n = 11$]
 \label{prop:integer-low-n}
-For each odd $n$ with $3 \leq n \leq 9$, the polynomial expression
+For each odd $n$ with $3 \leq n \leq 11$, the polynomial expression
 $b_n(b_2, b_4, \ldots, b_{n-1})$ produced by the
 $\Phii$-recursion has integer coefficients.
 \end{proposition}
 
 \begin{proof}
-The four explicit formulas above. The general statement for all $n$
+The five explicit formulas above. The general statement for all $n$
 is Conjecture~\ref{conj:integer-phi} below, which remains open.
 \end{proof}
 \end{remark}
@@ -589,7 +594,7 @@ recursion produces all-integer $g$.
 \end{conjecture}
 
 Proposition~\ref{prop:integer-low-n} establishes
-Conjecture~\ref{conj:integer-phi} for all $n \leq 9$ by exhibiting
+Conjecture~\ref{conj:integer-phi} for all $n \leq 11$ by exhibiting
 the explicit polynomial formulas with integer coefficients. The
 remaining content of Conjecture~\ref{conj:integer-phi} is the
 inductive step: showing that the linear equation $-2 b_n =
