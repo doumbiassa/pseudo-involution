@@ -285,29 +285,56 @@ Corollary~\ref{cor:multi-param-family} is the multi-parameter
 extension of Proposition~5.2 in~\cite{ref:ddd2026} (which exhibits
 the one-parameter slice $((1 - az)^r, z/(1 - az))$).
 
-\subsection{A new companion identity: $b_7$}
+\subsection{The forced odd-$b$ identities at low order}
 \label{sec:b7}
 
-Continuing the $\Phii$-recursion through the next odd index yields:
+Continuing the $\Phii$-recursion gives the explicit polynomial
+formulas for the forced odd $b_n$ in terms of the free even
+$b_2, b_4, b_6, \ldots$:
 
-\begin{lemma}\label{lem:b7}
-\[
-  b_7 \;=\; -13 b_2^6 + 18 b_2^3 b_4 - 4 b_2 b_6 - 2 b_4^2.
-\]
+\begin{lemma}\label{lem:odd-b-identities}
+The first four forced odd-$b$ values are explicit integer-coefficient
+polynomials in the free even-$b$ values:
+\begin{align}
+  b_3 &= -b_2^2, \\
+  b_5 &= 2 b_2^4 - 3 b_2 b_4, \\
+  b_7 &= -13 b_2^6 + 18 b_2^3 b_4 - 4 b_2 b_6 - 2 b_4^2, \\
+  b_9 &= 145 b_2^8 - 221 b_2^5 b_4 + 35 b_2^3 b_6
+         + 50 b_2^2 b_4^2 - 5 b_2 b_8 - 5 b_4 b_6.
+\end{align}
 \end{lemma}
 
 \begin{proof}
-Apply the $\Phii$-recursion at $n = 7$, using the previously-derived
-identities $b_3 = -b_2^2$ and $b_5 = 2 b_2^4 - 3 b_2 b_4$ (and the
-analogous identity for $b_5$ derived from $b_2, b_4, b_6$). Expanding
-$\Phii(\Phii(z))$ to order $z^7$ with $\Phii(z) = -z + b_2 z^2 +
-b_3 z^3 + \cdots + b_7 z^7$ symbolic, collecting $[z^7]$ as a
-polynomial in $b_2, b_4, b_6$, and solving the resulting linear
-equation in $b_7$ gives the stated identity. Verification is
-performed by sympy in the supplementary repository; at
-$(b_2, b_4, b_6) = (1, 1, 0)$ the forced value is $b_7 = 3$,
-and $\Phii(\Phii(z)) \equiv z \pmod{z^{20}}$.
+Each identity is obtained by extracting $[z^n] \Phii(\Phii(z))$ as
+a polynomial in $b_2, b_4, b_6, \ldots, b_n$ and solving the
+resulting linear equation in $b_n$. The computations were carried
+out symbolically in SymPy with all $b$-values left as
+indeterminates; the $b_3$ identity matches the paper, the $b_5$
+identity corrects Eq.~(10), and the $b_7$ and $b_9$ identities are
+new. Verification at $(b_2, b_4, b_6) = (1, 1, 0)$: the forced
+value is $b_7 = 3$, and $\Phii(\Phii(z)) \equiv z \pmod{z^{20}}$.
 \end{proof}
+
+\begin{remark}\label{rem:integer-coeffs}
+The most important feature of Lemma~\ref{lem:odd-b-identities} is
+not the specific identities but that \emph{every coefficient in
+every formula is an integer.} This is not predicted by
+Theorem~4.1 of \cite{ref:ddd2026}, which only guarantees that the
+forced odd-$b$ values are \emph{rational} functions of the even
+ones. In fact:
+
+\begin{proposition}[Empirical, proved through $n = 9$]
+\label{prop:integer-low-n}
+For each odd $n$ with $3 \leq n \leq 9$, the polynomial expression
+$b_n(b_2, b_4, \ldots, b_{n-1})$ produced by the
+$\Phii$-recursion has integer coefficients.
+\end{proposition}
+
+\begin{proof}
+The four explicit formulas above. The general statement for all $n$
+is Conjecture~\ref{conj:integer-phi} below, which remains open.
+\end{proof}
+\end{remark}
 
 % ---------------------------------------------------------------------------
 \section{The Infinite Family of Pseudo-Involutions}
@@ -547,14 +574,40 @@ $(b_2, b_4) \in \{(\pm 4, 0), (0, \pm 4), (\pm 4, \pm 4)\}$ adds $7$
 more corners, each giving $27 / 27$. The conjecture predicts $27$
 integer pseudo-involutions for each all-even $(b_2, b_4)$.
 
-A natural proof attempt is induction on $n$, showing that the
-expression $b_n = \alpha / 2$ produced by the $\Phii$-recursion
-always has even $\alpha$ when $(b_2, b_4, \ldots)$ are even, and
-similarly for the $c$-recursion. Empirically the parity argument
-holds throughout our search, but we have not closed it.
+The conjecture splits naturally into two halves:
+
+\begin{conjecture}[$\Phii$-side]\label{conj:integer-phi}
+For every integer even-$b$ sequence $(b_2, b_4, b_6, \ldots)$, the
+$\Phii$-recursion produces all-integer $\Phii$.
+\end{conjecture}
+
+\begin{conjecture}[$g$-side]\label{conj:integer-g}
+For every integer pseudo-involutory $\Phii$ (equivalently, every
+$f$ satisfying Conjecture~\ref{conj:integer-phi}) and every integer
+odd-$c$ sequence $(c_1, c_3, c_5, \ldots)$, the $c$-parameterisation
+recursion produces all-integer $g$.
+\end{conjecture}
+
+Proposition~\ref{prop:integer-low-n} establishes
+Conjecture~\ref{conj:integer-phi} for all $n \leq 9$ by exhibiting
+the explicit polynomial formulas with integer coefficients. The
+remaining content of Conjecture~\ref{conj:integer-phi} is the
+inductive step: showing that the linear equation $-2 b_n =
+\alpha(b_2, b_3, \ldots, b_{n-1})$ produced by the recursion has
+$\alpha$ a polynomial with even coefficients (equivalently,
+$\alpha$ is always divisible by $2$ as a polynomial in the
+$b$-variables).
+
+A computational confirmation: across $3{,}732$ integer tuples
+$(b_2, b_4, b_6, b_8) \in \{-5, \ldots, 5\}^3 \cup \{-3, \ldots,
+3\}^4$, every one produces integer $\Phii$ through $z^{20}$
+(verified case-by-case in the experimental driver).
 
 \begin{problem}
-Prove or refute Conjecture~\ref{conj:integer-locus}.
+Prove or refute Conjectures~\ref{conj:integer-phi}
+and~\ref{conj:integer-g}, ideally by an induction on $n$ with a
+$2$-divisibility lemma on the multinomial coefficients arising in
+the expansion of $\Phii(\Phii(z))$ and $g(z)\, g(-f(z))$.
 \end{problem}
 
 A negative consequence of Theorem~\ref{thm:characterisation} (the
