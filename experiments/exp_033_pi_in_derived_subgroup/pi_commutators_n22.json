@@ -1,0 +1,16 @@
+{
+  "config": {
+    "N": 22,
+    "grid": "b in [-3,3]^2, c in [-3,3]^3"
+  },
+  "stats": {
+    "total_elements": 369,
+    "negation_pairs": 184,
+    "trivial_commutators": 184,
+    "nontrivial_pi_commutators": 0,
+    "distinct_nontrivial_pi": 0,
+    "errors": 0,
+    "elapsed_seconds": 100.9
+  },
+  "pi_elements": []
+}

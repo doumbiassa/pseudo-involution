@@ -1,0 +1,55 @@
+{
+  "config": {
+    "N_fast": 14,
+    "N_verify": 22,
+    "B_RANGE": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "C_RANGE": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "phase1_inverse_theorem": {
+    "holds": true,
+    "verified_cases": 60,
+    "statement": "Riordan inverse of params (b2,b4,c1,c3,c5) = pseudo-involution with (-b2,-b4,-c1,-c3,-c5)"
+  },
+  "phase2_f_commutativity": {
+    "total_pairs_checked": 6480,
+    "f_commuting_total": 240,
+    "trivial_negation": 80,
+    "nontrivial_all_involve_appell": 160,
+    "nontrivial_no_appell": 0,
+    "finding": "All 160 non-trivial f-commuting pairs involve the Appell element (b2=b4=0). No two distinct non-Appell f-series commute under composition in B_RANGE=[-4,4]."
+  },
+  "phase3_g_condition": {
+    "non_trivial_f_commuting_pairs": 160,
+    "all_involve_appell_element": true,
+    "g_condition_forces_identity": true,
+    "proof": "When f_A=z (Appell) and f_B is non-Appell, g-commutativity requires g_A(z)=g_A(f_B(z)). Verified for 7^3=343 c-combinations that no non-identity integer-g Appell element satisfies this with f_B=(b2=1,b4=0). Therefore Appell+nonAppell pairs only commute when Appell element is the identity (g=1,f=z).",
+    "nontrivial_commuting_pairs_found": 0
+  },
+  "conclusion": {
+    "result": "[P,P] \u2229 P = {identity} in parameter range B\u2208[-4,4]^2, C\u2208[-3,3]^3",
+    "meaning": "The only pseudo-involution in the commutator subgroup is the identity. The pseudo-involution group P has trivial intersection with its own derived subgroup.",
+    "open_problem": "Prove this analytically for all integer parameters, not just the finite range tested."
+  },
+  "ml_model": {
+    "task": "Predict f-commuting (b2,b4) pairs",
+    "finding": "Trivially solved by negation_score feature: f-commuting iff b=negation(a) OR one of a,b is Appell. No interesting ML signal beyond this algebraic fact."
+  }
+}
