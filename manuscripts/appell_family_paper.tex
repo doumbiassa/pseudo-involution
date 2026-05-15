@@ -374,6 +374,28 @@ Proposition~\ref{prop:catalan-comp} gives the stated formula.
 least $2n\min S$. If $2n\min S > m$, then $N_S(m, 2n) = 0$.
 \end{proof}
 
+\begin{remark}[Signed combinatorial interpretation]\label{rem:signed-comb}
+Proposition~\ref{prop:catalan-comp} gives an explicit signed
+combinatorial interpretation of $[z^{m}]\,g_{S}$ in terms of two
+classical Catalan objects: \emph{compositions} and \emph{noncrossing
+matchings}. Let $\mathcal{D}_{S}^{(n)}(m)$ denote the set of pairs
+$(c, \mu)$ with $c \in S^{2n}$ an ordered $2n$-composition of $m$
+and $\mu$ a noncrossing perfect matching on $2(n-1)$ marked points
+(so $|\mathcal{D}_{S}^{(n)}(m)| = N_{S}(m, 2n)\,C_{n-1}$). Then
+\[
+  [z^{m}]\,g_{S}
+  \;=\; 2\cdot\mathbf{1}_{m\in S}
+       \;+\; 2 \sum_{n\geq 1}(-1)^{n-1}\,\bigl|\mathcal{D}_{S}^{(n)}(m)\bigr|.
+\]
+This signed interpretation is positive only when the sum
+collapses to a single term, e.g.\ for singletons $S = \{k\}$:
+$|[z^{2nk}]\,g_{\{k\}}| = 2 C_{n-1}$, the number of pairs (Dyck path
+of length $2(n-1)$, orientation in $\{+, -\}$). Finding a
+sign-reversing involution that turns the general signed sum into
+a positive count is the substance of
+Problems~\ref{prob:involution} and~\ref{prob:noncrossing} below.
+\end{remark}
+
 \begin{remark}[$g_{\{1\}}$ is OEIS A182122]\label{rem:A182122}
 The specialisation $k = 1$ of Corollary~\ref{cor:catalan-conseq}(b)
 gives $g_{\{1\}}(z) = 1 + 2z + \sum_{n \geq 1} (-1)^{n-1}\,2\,
