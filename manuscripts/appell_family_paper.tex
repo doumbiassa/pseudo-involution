@@ -367,6 +367,47 @@ Proposition~\ref{prop:catalan-comp} gives the stated formula.
 least $2n\min S$. If $2n\min S > m$, then $N_S(m, 2n) = 0$.
 \end{proof}
 
+\begin{remark}[$g_{\{1\}}$ is OEIS A182122]\label{rem:A182122}
+The specialisation $k = 1$ of Corollary~\ref{cor:catalan-conseq}(b)
+gives $g_{\{1\}}(z) = 1 + 2z + \sum_{n \geq 1} (-1)^{n-1}\,2\,
+C_{n-1}\,z^{2n}$, i.e.\ $g_{\{1\}} = 2z + \sqrt{1+4z^{2}}$. This
+agrees with OEIS A182122~\cite{A182122}, the expansion of
+$\exp(\operatorname{arcsinh}(2z))$:
+\[
+  \exp(\operatorname{arcsinh}(2z))
+  = \cosh(\operatorname{arcsinh}(2z)) + \sinh(\operatorname{arcsinh}(2z))
+  = \sqrt{1+4z^{2}} + 2z = g_{\{1\}}(z).
+\]
+OEIS A104624 is the multiplicative inverse $g_{\{1\}}^{-1} = -2z +
+\sqrt{1+4z^{2}}$, corresponding to the sign flip $c_1 = -2$ in the
+signed extension (Section~\ref{sec:signed}).
+\end{remark}
+
+\begin{example}[Worked instance of Proposition~\ref{prop:catalan-comp}]\label{ex:catalan-13}
+We verify $[z^{12}]\,g_{\{1,3\}} = -6$ from
+Table~\ref{tab:novel} using the formula directly. With
+$S = \{1, 3\}$ and $m = 12$, the indicator term vanishes
+($12 \notin S$). A $2n$-composition of $12$ with parts in $\{1,3\}$
+having $i$ threes and $2n - i$ ones satisfies $3i + (2n - i) = 12$,
+i.e.\ $i = 6 - n$. Valid pairs $(n, i)$ require $0 \leq i \leq 2n$,
+yielding $n \in \{2, 3, 4, 5, 6\}$ with $i = 4, 3, 2, 1, 0$
+respectively, and
+$N_{\{1,3\}}(12, 2n) = \binom{2n}{i} = 1, 20, 28, 10, 1$.
+Substituting,
+\begin{align*}
+  [z^{12}]\,g_{\{1,3\}}
+  &= \sum_{n=2}^{6} (-1)^{n-1}\,2\,C_{n-1}\,\binom{2n}{6-n} \\
+  &= -2\cdot 1\cdot 1
+     + 2\cdot 2\cdot 20
+     - 2\cdot 5\cdot 28
+     + 2\cdot 14\cdot 10
+     - 2\cdot 42\cdot 1 \\
+  &= -2 + 80 - 280 + 280 - 84
+  \;=\; -6.
+\end{align*}
+This matches the direct series expansion.
+\end{example}
+
 The construction also admits a clean uniqueness statement.
 
 \begin{lemma}[Uniqueness]\label{lem:unique}
@@ -463,24 +504,9 @@ $\{1,3,5\}$   & ---     & $2z+2z^3+2z^5+\sqrt{1+4(z+z^3+z^5)^2}$ \\
 \end{tabular}
 \end{table}
 
-The single OEIS match deserves comment.
-
-\begin{remark}\label{rem:A182122}
-The identification $g_{\{1\}} = $ A182122 is exact, not a prefix
-match. OEIS A182122 is defined as the expansion of
-$\exp(\operatorname{arcsinh}(2x))$, and
-\[
-  \exp(\operatorname{arcsinh}(2z))
-  \;=\; \cosh(\operatorname{arcsinh}(2z))
-       + \sinh(\operatorname{arcsinh}(2z))
-  \;=\; \sqrt{1 + 4z^2} + 2z
-  \;=\; g_{\{1\}}(z),
-\]
-so the two are equal as formal power series. OEIS A104624 is the
-inverse $g_{\{1\}}^{-1} = -2z + \sqrt{1+4z^2}$, corresponding to
-the sign flip $c_1 = -2$ in the signed extension
-(Section~\ref{sec:signed}).
-\end{remark}
+The singleton case $g_{\{1\}} = $ A182122 was already identified in
+Remark~\ref{rem:A182122}; the other six sequences in
+Table~\ref{tab:family} are OEIS-novel.
 
 \begin{remark}
 We searched OEIS for each of the other six sequences against the
@@ -564,6 +590,18 @@ Remark~\ref{rem:gen-subgroup}, $\Gamma$ is the image under
 $\theta \mapsto e^{\theta}$ of the free abelian group
 $\bigoplus_{k \text{ odd}} \Z\cdot\theta_{k}$, where
 $\theta_{k} := \operatorname{arcsinh}(2z^{k}) = \log g_{\{k\}}$.
+
+To exhibit an element of $\PApp \cap \Z[[z]]$ outside $\Gamma$, we
+look for the simplest pseudo-involution allowed by
+Corollary~\ref{cor:signed} but disallowed by the
+$\sigma_k \in \{-1, 0, 1\}$ exponent restriction implicit in $\Gamma$.
+Inspecting $\Gamma$ via the log isomorphism, every element has odd
+part containing $z^k$ for at most one $k$ with leading coefficient
+$\pm 2$ (the contribution of the singleton generator $g_{\{k\}}$).
+The smallest Corollary~\ref{cor:signed} pseudo-involution that violates
+this --- with leading $z$-coefficient strictly greater than $2$ in
+absolute value --- is $c_1 = 4$ at $S = \{1\}$, i.e.\
+$P(z) = 4z$.  This gives the candidate $h$ below.
 
 \begin{theorem}\label{thm:strict-containment}
 $\Gamma \subsetneq \PApp \cap \Z[[z]]$. Specifically,
@@ -701,9 +739,6 @@ super-exponentially in $p$.
 \end{remark}
 
 \begin{remark}\label{rem:why-h-arises}
-The integer pseudo-involution $h$ is the special case of
-Corollary~\ref{cor:signed} with $S = \{1\}$ and $c_{1} = 4$, the
-smallest even coefficient exceeding the family's $|c_{k}| = 2$.
 The same element $h$ witnesses that the family $\{g_{S}\}_{S}$
 itself does not exhaust $\PApp \cap \Z[[z]]$: the odd part of $h$
 is $4z$, which is not of the form $2\sum_{k\in S} z^{k}$ for any
@@ -775,6 +810,13 @@ generalised construction is sharp:
 \]
 Equivalently: an Appell pseudo-involution $g$ has integer
 coefficients if and only if its odd part is in $2\,\Z[[z]]$.
+
+Verified computationally for every $P(z) = c_1 z + c_3 z^3 + c_5 z^5
++ c_7 z^7$ with $c_k \in \{-3, -2, -1, 0, 1, 2, 3\}$ (covering
+$7^4 = 2401$ cases): the corresponding $g(z) = P + \sqrt{1+P^2}$
+has all integer coefficients through truncation order $z^{30}$ in
+exactly the $3^4 = 81$ cases with every $c_k$ even, with no
+exceptions in either direction~\cite{repo}.
 \end{problem}
 
 \begin{problem}[Combinatorial interpretation]
@@ -872,17 +914,43 @@ Corollary~\ref{cor:signed} for $S \subset \{1,3,5\}$, is available
 in~\cite{repo}.
 
 % ---------------------------------------------------------------------------
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{Barry2016}
+P.~Barry,
+\emph{Riordan Arrays: A Primer},
+Logic Press, Kilcock, Ireland, 2016.
 
 \bibitem{BursteinShapiro}
 A.~Burstein and L.~W.~Shapiro,
 \emph{Pseudo-involutions in the Riordan group},
 J.~Integer Sequences \textbf{25} (2022), Article 22.3.6.
 
+\bibitem{CheonKim2008}
+G.-S.~Cheon and H.~Kim,
+\emph{Simple proofs of open problems about the structure of
+  involutions in the Riordan group},
+Linear Algebra Appl.~\textbf{428} (2008), 930--940.
+
+\bibitem{He2015}
+T.-X.~He,
+\emph{Matrix characterizations of Riordan arrays},
+Linear Algebra Appl.~\textbf{465} (2015), 15--42.
+
 \bibitem{OEIS}
 N.~J.~A.~Sloane et al.,
 \emph{The On-Line Encyclopedia of Integer Sequences},
 \url{https://oeis.org}, 1964--present.
+
+\bibitem{A182122}
+N.~J.~A.~Sloane (ed.),
+Sequence A182122 (expansion of $\exp(\operatorname{arcsinh}(2x))$),
+in~\cite{OEIS}, \url{https://oeis.org/A182122}.
+
+\bibitem{PhularaShapiro2017}
+D.~Phulara and L.~W.~Shapiro,
+\emph{Constructing pseudo-involutions in the Riordan group},
+J.~Integer Sequences \textbf{20} (2017), Article 17.4.7.
 
 \bibitem{Shapiro1991}
 L.~W.~Shapiro, S.~Getu, W.-J.~Woan, and L.~C.~Woodson,
