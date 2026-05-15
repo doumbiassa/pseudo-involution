@@ -1,15 +1,23 @@
-# OEIS submission drafts — five candidate sequences from the family $\{g_S\}$
+# OEIS submission drafts — six candidate sequences from the family $\{g_S\}$
 
-These are the five family members in Table 4.2 of
+These are the six family members in Table 4.2 of
 `manuscripts/appell_family_paper.tex` that do not yet have an OEIS
 A-number. Each is the leftmost column of a Riordan pseudo-involution
 $(g_S, z)$ in the Appell subgroup.
 
-**Honesty note before submitting.** $g_{\{3\}}$ and $g_{\{5\}}$ are
+**Note on $g_{\{3,5\}}$.** An earlier draft mis-identified $g_{\{3,5\}}$
+with OEIS A028928 (theta series of Gram matrix $[3,1;1,5]$). The two
+sequences agree through $n = 7$ but diverge at $n = 8$ — A028928 is a
+theta series (non-negative throughout), while $g_{\{3,5\}}$ has
+negative coefficients starting at $n = 12$. They are different
+sequences; $g_{\{3,5\}}$ is therefore a genuine novel candidate.
+
+**Honesty notes before submitting.** $g_{\{3\}}$ and $g_{\{5\}}$ are
 the substitutions $g_{\{1\}}(z^3)$ and $g_{\{1\}}(z^5)$ of A182122.
 OEIS may classify them as related-by-dilation rather than independent
 entries. Submit anyway; let the editor decide. The genuinely
-mixed-subset sequences are $\{1,3\}$, $\{1,5\}$, and $\{1,3,5\}$.
+mixed-subset sequences are $\{1,3\}$, $\{1,5\}$, $\{3,5\}$, and
+$\{1,3,5\}$.
 
 Submit at <https://oeis.org/Submit.html> while logged in.
 
@@ -114,7 +122,36 @@ in the Appell subgroup.
 
 ---
 
-## Sequence 5 — $g_{\{1,3,5\}}(z) = 2(z + z^3 + z^5) + \sqrt{1 + 4(z + z^3 + z^5)^2}$
+## Sequence 5 — $g_{\{3,5\}}(z) = 2z^3 + 2z^5 + \sqrt{1 + 4(z^3 + z^5)^2}$
+
+**Name.** Expansion of g.f. $g(z) = 2(z^3 + z^5) +
+\sqrt{1 + 4(z^3 + z^5)^2}$; leftmost column of an
+integer-coefficient Riordan pseudo-involution in the Appell subgroup.
+
+**Data.** `1, 0, 0, 2, 0, 2, 2, 0, 4, 0, 2, 0, -2, 0, -8, 0, -12, 0, -4, 0, 22, 0, 60, 0, 70, 0, -20, 0, -256, 0, -528`
+
+**Offset.** 0
+
+**Comments.**
+- Member $S = \{3,5\}$ of the family $g_S = P_S + \sqrt{1+P_S^2}$
+  with $P_S = 2\sum_{k\in S} z^k$.
+- Agrees through $n = 7$ with the theta series A028928 (Gram matrix
+  $[3,1;1,5]$) but is a different sequence: the two diverge at
+  $n = 8$ (A028928 has $0$, this sequence has $4$), and this
+  sequence has negative coefficients starting at $n = 12$, whereas
+  theta series are non-negative throughout.
+- All terms at even positions vanish; at $n = 6m+3$, $6m+5$, etc.,
+  the coefficient structure is governed by the Catalan-coefficient
+  expansion of $\sqrt{1 + 4(z^3 + z^5)^2}$.
+
+**Formula.** $g(z) = 2(z^3 + z^5) + \sqrt{1 + 4(z^3 + z^5)^2}$.
+
+**Crossrefs.** A000108, A028928 (theta series; coincides with this
+sequence through $n=7$ only), A182122.
+
+---
+
+## Sequence 6 — $g_{\{1,3,5\}}(z) = 2(z + z^3 + z^5) + \sqrt{1 + 4(z + z^3 + z^5)^2}$
 
 **Name.** Expansion of g.f. $g(z) = 2(z + z^3 + z^5) +
 \sqrt{1 + 4(z + z^3 + z^5)^2}$; leftmost column of an
