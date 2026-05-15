@@ -792,6 +792,76 @@ between the summands of $P_S$. Quantify these growth rates and give
 closed-form expressions for the leading asymptotics.
 \end{problem}
 
+\begin{problem}[Sign-reversing involution]\label{prob:involution}
+Proposition~\ref{prop:catalan-comp} writes each
+$[z^m]\,g_S$ as a signed sum of $2n$-compositions weighted by
+Catalan numbers. Construct an explicit sign-reversing involution on
+the set of weighted $2n$-compositions of $m$ with parts in $S$ that
+pairs $+$ and $-$ contributions and leaves an unsigned residue
+equal to $|[z^m]\,g_S|$. Such a bijection would yield a positive
+combinatorial interpretation of $|[z^m]\,g_S|$.
+\end{problem}
+
+\begin{problem}[Noncrossing-matching bijection]\label{prob:noncrossing}
+The Catalan number $C_{n-1}$ counts noncrossing perfect matchings
+on $2(n-1)$ points; refining $N_S(m, 2n)$ by such matchings on the
+position indices $\{1, \dots, 2n\}$ may give a clean positive
+expression
+\[
+  [z^m]\,g_S
+  \;\overset{?}{=}\;
+  \bigl|\mathcal{M}_S^{+}(m)\bigr| - \bigl|\mathcal{M}_S^{-}(m)\bigr|,
+\]
+where $\mathcal{M}_S^{\pm}(m)$ are noncrossing-matched compositions
+of $m$ with parts in $S$, oriented by a sign rule arising from the
+matching structure. The conjecture would parallel the
+noncrossing-matching interpretations attached to the Motzkin family
+in the Burstein--Shapiro treatment~\cite{BursteinShapiro}.
+\end{problem}
+
+\begin{problem}[Palindromic-tree embedding]\label{prob:trees}
+Burstein and Shapiro parametrise pseudo-involutions in $\Riord$ via
+palindromic decompositions of the bivariate generating
+function~\cite{BursteinShapiro}. Identify the image of the family
+$\{g_S\}_S$ inside this parametrisation: it should appear as a
+degenerate sub-class supported on the $f(z) = z$ slice. An explicit
+correspondence would integrate the Appell case into the general
+framework rather than treating it as a boundary specialisation.
+\end{problem}
+
+\begin{problem}[Necklace interpretation of $2 C_{n-1}$]\label{prob:necklace}
+The coefficient $2\,C_{n-1}$ in
+Proposition~\ref{prop:catalan-comp} suggests an interpretation in
+terms of oriented or reflection-equivariant Catalan objects.
+Specifically, find a natural class of length-$2n$ noncrossing
+necklaces (or analogous reflection-symmetric Catalan objects)
+counted by $2\,C_{n-1}$, in such a way that the resulting
+weighted-composition formula refines the family $\{g_S\}$ over a
+classical combinatorial substrate.
+\end{problem}
+
+\begin{problem}[A novel decomposition sequence]\label{prob:tanh-sequence}
+The non-integer Appell pseudo-involution
+$\sqrt{(1+z)/(1-z)} = e^{\operatorname{arctanh}(z)}$ of
+Example~\ref{ex:tanh} corresponds, under the log isomorphism
+of Theorem~\ref{thm:subgroup}, to $\theta = \operatorname{arctanh}(z)$,
+or equivalently $2\,\operatorname{arctanh}(z) = \log\bigl((1+z)/(1-z)\bigr)$.
+Expanding $\log\bigl((1+z)/(1-z)\bigr)$ in the basis
+$\{\theta_k = \operatorname{arcsinh}(2z^k)\}_{k \text{ odd}}$ gives
+\[
+  \log\frac{1+z}{1-z}
+  \;=\; \sum_{k \text{ odd}} a_k\,\operatorname{arcsinh}(2z^k),
+  \qquad
+  (a_k)_{k \text{ odd}}
+  = 1,\; 1,\; -1,\; 3,\; -7,\; 23,\; -71,\; 227,\; -757,\;
+    2559,\;\dots
+\]
+(verified by direct triangular inversion through $k = 23$). This
+sequence does not appear in OEIS as of writing and is a candidate
+new submission. Identify a combinatorial interpretation of $(a_k)$,
+or relate it to a known recurrence in classical analysis.
+\end{problem}
+
 % ---------------------------------------------------------------------------
 \section*{Acknowledgements}
 
